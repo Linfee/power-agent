@@ -2,6 +2,13 @@
 
 > 归档正文已从仓库移除；以下记录中的归档名称仅用于追溯历史，不再链接到文件。
 
+## 2026-12-02
+
+- **全仓精简与去法务化重构**：重写 22 个 Skill 正文，大幅压缩跨文件重复的防御性措辞与超长段落；以“复杂度收益匹配 + 核心—外围分层 + 用结构消除防御”重写 `codebase-design` 并下沉给实现与审查入口。
+- **工程品味与模型护栏解耦**：取消全模型常驻规则（移除 `minimal-complete-change.md`、`rules/`、`scripts/sync-plugin-rules.cjs`、`hooks/defaults.cjs`、`hooks/claude.json`）；改为独立的 GPT 专属条件护栏 `hooks/gpt-guard.md` + `hooks/gpt-guard.cjs`，支持 `pi` / OMP（按每轮 `ctx.model` 动态注入与撤回）、Codex、Claude Code 与 Cursor 插件 hooks（仅检测到 GPT 模型时注入）。
+- **入口收敛与分级审查**：移除单行薄壳 `grill-with-docs` 并清理残留 `skills/dev-docs-maintain/` 缓存；`grilling` 与 `implement-spec` 改为手动调用（共 23 个 Skill：12 自动 / 11 手动）；收窄 `proof-oriented-development` 触发描述避免与 `implement` 撞车；`implement` 审查改为 Tier 0/1/2 风险分级（含 2 轮软收敛上限），`code-review` 显性列出安全、性能、并发与数据一致性、复杂度与分层等工程子维度。
+- **OKF 轻量化至 v0.3**：用约 60 行的 `skills/dev-docs/references/okf-bundle.md` 替换旧的 `okf-v0.1.md`（443 行）与 `project-docs-profile.md`（42 行），并更新 `docs/index.md` 为 `okf_version: "0.3"`；版本升至 `0.4.0`。
+
 ## 2026-11-26
 
 - 增加 Antigravity 原生插件入口（`.antigravity-plugin/plugin.json`）：Skill 沿用根目录 `skills/`，常驻规则由 `scripts/sync-plugin-rules.cjs` 生成到 `rules/AGENTS.md`，不走 hook。同步宿主兼容、架构、开发门禁、README 和 ADR-0014；版本升至 0.3.0。

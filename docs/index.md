@@ -1,27 +1,27 @@
 ---
-okf_version: "0.1"
+okf_version: "0.3"
 title: Power-Agent Knowledge Bundle
 description: Power-Agent 当前版本的架构、开发与决定入口。
 freshness:
   rules:
     - type: Decision
       strategy: historical
-timestamp: 2026-11-26
+timestamp: 2026-12-02
 ---
 
 # Power-Agent Knowledge Bundle
 
-以当前 Skill、代码和调用元数据为准，按任务选择下列材料。当前产品基线为 0.3.0；安装到某个宿主的副本和版本须另行确认。本仓库采用 Bundle，普通业务项目不因此必须迁移成 Bundle。
+以当前 Skill、代码和调用元数据为准，按任务选择下列材料。本仓库自身采用 OKF Bundle，普通业务项目不因此必须迁移成 Bundle。
 
 ## 当前架构与开发
 
-- [系统架构](architecture.md)：Matt 主干的 24 项能力、整包具名组合与状态边界。
-- [工作方式](workflow.md)：授权内连续推进、任务图、真实证据与必要人工决定。
+- [系统架构](architecture.md)：23 项能力边界、核心—外围品味、GPT 条件护栏与状态真源。
+- [工作方式](workflow.md)：授权内连续推进、Tier 0/1/2 分级审查、任务图与真实证据。
 - [开发指南](development.md)：安装路径、元数据、脚本与验证入口。
-- [宿主兼容性](agent-compatibility.md)：七种宿主的整包安装、常驻规则加载条件和验证边界。
-- [Skill 设计](skill-and-harness-design.md)：行为缺口、渐进披露和有效对照。
-- [Harness Engineering](harness-engineering.md)：环境、知识与机械化。
-- [ADR-0014](adr/0014-current-baseline.md)：唯一现行决定基线，集中说明能力、自动与手动调用、授权、知识和 hook 的取舍；不需要叠加旧 ADR 才能恢复当前规则。
+- [宿主兼容性](agent-compatibility.md)：七种宿主的整包安装、GPT 条件护栏支持和验证边界。
+- [Skill 设计](skill-and-harness-design.md)：行为缺口、去法务化写作与渐进披露。
+- [Harness Engineering](harness-engineering.md)：环境、知识、机械化与宿主送达观察记录。
+- [ADR-0014](adr/0014-current-baseline.md)：唯一现行决定基线，集中说明能力、调用、分级审查、知识与 GPT 护栏取舍。
 
 ## 历史记录
 
@@ -30,7 +30,6 @@ timestamp: 2026-11-26
 
 ## 知识维护入口
 
-- 最小 Agent 入口、选定 tracker 和领域指针：[`setup-power-agent`](../skills/setup-power-agent/SKILL.md)。
-- 体系初始化或真实检索路径优化（手动调用）：[`knowledge-navigation`](../skills/knowledge-navigation/SKILL.md)。
-- 稳定事实、术语、决定的语义写入与核验：[`dev-docs`](../skills/dev-docs/SKILL.md)，领域意义按需消费 `domain-modeling`。
-- 能力按需组合，不是固定全跑。仓库保存知识，计划和 handoff 引用任务的权威状态；历史 `.scratch/` 路径不保证可恢复。文档年龄、Git diff、结构通过和模型复述不能证明内容正确或行为收益；关键声明须对照权威来源。
+- 最小 Agent 入口、选定 tracker 和领域指针（手动调用）：[`setup-power-agent`](../skills/setup-power-agent/SKILL.md)。
+- 知识导航初始化或检索路径优化（手动调用）：[`knowledge-navigation`](../skills/knowledge-navigation/SKILL.md)。
+- 稳定事实、边界与集成文档的写入与核验：[`dev-docs`](../skills/dev-docs/SKILL.md)（Bundle 参考 [okf-bundle.md](../skills/dev-docs/references/okf-bundle.md)，术语与 ADR 判据消费 `domain-modeling`）。

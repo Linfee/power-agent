@@ -5,69 +5,66 @@ verification:
   strategy: historical
 sources:
   - package.json
+  - skills/codebase-design/SKILL.md
   - skills/implement/SKILL.md
   - skills/implement-spec/SKILL.md
   - skills/proof-oriented-development/SKILL.md
   - skills/code-review/SKILL.md
   - skills/knowledge-navigation/SKILL.md
-  - skills/dev-docs/references/project-docs-profile.md
+  - skills/dev-docs/references/okf-bundle.md
   - skills/writing-for-agents/references/skill-mechanics.md
-  - skills/codebase-design/references/minimal-complete-change.md
-  - hooks/defaults.cjs
+  - hooks/gpt-guard.md
+  - hooks/gpt-guard.cjs
+  - hooks/inject.cjs
+  - hooks/cursor.json
   - .antigravity-plugin/plugin.json
-  - scripts/sync-plugin-rules.cjs
   - pi-extension/index.mjs
   - scripts/check-invocation-consistency.sh
 ---
 
 # ADR-0014: 当前工程能力、调用与分发基线
 
-**日期：** 2026-11-12
+**日期：** 2026-11-12（2026-12-02 同步当前架构基线）
 
-**基准：** Power-Agent 0.2.0。按用户要求合并 ADR-0001 至 0013 中仍有效的决定，以当前 Skill、代码和调用元数据为准；不借文档整理改变产品行为。
+**基准：** Power-Agent 0.4.0。合并早期有效决定并以当前 Skill、代码与元数据为准；历史旧 ADR 已移除，追溯时检索 Git 历史。
 
-## 为什么合并
+## 演进摘要
 
-旧 ADR 中仍标为 accepted 的固定 Gate、旧 Skill 链和独立安装要求，已被后续记录部分限定或替代。读者必须串读多份历史才能恢复当前契约，容易把已经退出的义务重新带入。现将当前决定集中在本记录；旧 ADR 原文及原有取代链已从仓库移除，需要追溯时检索 Git 历史。日常事实和操作分别见[架构](../architecture.md)、[工作方式](../workflow.md)、[开发指南](../development.md)，不再拼接旧 ADR 作为现行指令。
-
-2026-11-12 后续技能重构将入口收敛为 24 个，`dev-docs-maintain` 合并入 `dev-docs`，`knowledge-navigation` 改为手动；本记录第 1、2、3 节已同步当前边界。
-
-2026-11-14 将实现路径的审查改为默认 review–fix 循环，循环规则归实现入口；跳过条件同步到 §2 与[工作方式](../workflow.md#可自动验证的实现)。
-
-2026-11-26 增加 Antigravity 原生插件入口：Skill 保持根目录 `skills/` 布局，常驻规则由既有生成器输出到 `rules/AGENTS.md`；不新增 hook，也不维护第二份规则正文。
+- 2026-11-12：归并 ADR-0001 至 0013，移除旧归档正文，`dev-docs-maintain` 并入 `dev-docs`。
+- 2026-11-14：实现路径引入由实现入口驱动的 review–fix 循环；`grilling` 译为中文。
+- 2026-11-26：新增 Antigravity 原生插件入口（`.antigravity-plugin/plugin.json`）。
+- 2026-12-02：全仓去法务化重构与职责解耦——删除单行薄壳 `grill-with-docs`，将 `grilling` 与 `implement-spec` 改为手动（共 23 个 Skill：12 自动 / 11 手动）；将通用工程品味（复杂度收益匹配、核心—外围分层）沉淀至 `codebase-design`、`implement` 与 `code-review`，取消全模型常驻规则及 `rules/` 生成器；将 hook / 扩展转型为仅针对 GPT 模型的条件护栏（`hooks/gpt-guard.md`），优先覆盖 `pi`、OMP、Codex、Claude Code 与 Cursor；实现审查改为 Tier 0/1/2 风险分级；OKF 文档精简并升级为 v0.3 轻量参考 `okf-bundle.md`。
 
 ## 1. 能力可组合，入口有边界
 
-以 Matt 固定版本的工程方法为主干，融合 Power 的证明、因果诊断、工程判断和项目知识。24 个 Skill 整包分发，不承诺单 Skill 独立安装，不引入品牌路由器或固定长链；相关迁入内容保留方法、理由、反例、示例和模板，轻量不等于正文越短越好。
+23 个 Skill 整包分发，不承诺单 Skill 独立安装，不引入品牌路由器或固定长链：
 
-14 个入口允许模型调用，10 个仅用户显式启动：`grill-with-docs`、`to-spec`、`to-tickets`、`wayfinder`、`triage`、`improve-codebase-architecture`、`retro`、`handoff`、`knowledge-navigation`、`setup-power-agent`。Matt 的自动能力位置（`tdd` 一对一融合为 POD）与 `dev-docs`、`implement`、`implement-spec` 保持自动可达。数量来自当前用途与依赖，不是配额或收益实验的结论。
+- **12 个允许模型调用**：`implement`、`proof-oriented-development`、`code-review`、`diagnosing-bugs`、`codebase-design`、`domain-modeling`、`dev-docs`、`research`、`prototype`、`pr`、`wizard`、`writing-for-agents`。
+- **11 个仅手动调用**：`grilling`、`implement-spec`、`to-spec`、`to-tickets`、`wayfinder`、`triage`、`improve-codebase-architecture`、`handoff`、`retro`、`knowledge-navigation`、`setup-power-agent`。
 
-需要用户选择工作方向、且没有内部自动调用依赖的入口才收为手动；零入边本身不表示所有能力都必须手动。整包内部具名调用只指向自动能力，不能读取手动正文绕过限制。手动入口同时声明 `disable-model-invocation: true` 与 Codex 的 `policy.allow_implicit_invocation: false`；宿主的实际发现、菜单可达性和调用语义仍须分别确认，元数据不是访问控制。
+需要人决定工作方向、容易引发阻塞交互或跨多票调度的入口收为手动。整包内部具名调用只指向自动能力，手动入口同时声明 `disable-model-invocation: true` 与 Codex 的 `policy.allow_implicit_invocation: false`。`implement` 承接常规实现入口，`proof-oriented-development` 专注行为测试与 Red/Green 切片（供 `implement`、`implement-spec`、`diagnosing-bugs` 与单独补测共同消费），消除自动触发竞争。
 
-## 2. 授权内自主推进，证据与风险匹配
+## 2. 复杂度品味、分级审查与授权边界
 
-明确小任务或完整 issue 直接做，只有依赖、恢复或协作确有需要时才维护 spec、tickets 或地图。目标和必要取舍明确后，在已选路径内完成授权的实现、验证、适用审查和修复，不为能力切换增加人工接力。进入 `grilling` 仍按原版问题树逐轮追问并取得共同理解确认，确认前不实施。
+通用工程品味以 [`codebase-design`](../../skills/codebase-design/SKILL.md) 为唯一权威：复杂度必须与收益匹配，核心层严守简洁、外围层扁平直接，用结构消除层层防御，单实现先假设 seam 不存在。
 
-可自动验证的行为默认 Red/Green；重构留到 review 阶段，在行为覆盖更完整时进行。已有失败可复用，纯重构、UI、文档和机械变更选匹配证据，不制造红灯。实现路径由 `implement` / `implement-spec` 驱动 review–fix 循环，直到没有未解决的 blocker 或高严重度 finding，且剩余项都有明确处置；纯文档、注释、格式、已有工具完整覆盖的机械改动，或用户明确只要审查时可跳过并说明理由。审查默认把需求符合性与工程质量分别交给独立 reviewer 并行；用户明确要求合并时才由同一 reviewer 覆盖，仍分维报告。不固定修复轮数。完成声明说明实际检查与未验证面，不将结构成功、模型复述或子票完成当成整体通过。
+可自动验证的行为变更默认 Red/Green 纵向切片，重构留到审查阶段。`implement` 结合是否触及核心层与改动风险在三档审查中选择：
+- **Tier 0（跳过）**：纯文档、注释、格式、工具完整覆盖的机械改动或用户明确跳过。
+- **Tier 1（轻量核对，外围小改动默认）**：单模块局部改动、不触及核心层或公共契约、无安全/并发/持久化迁移风险，快速自核对或至多 1 名独立 reviewer 快审。
+- **Tier 2（双独立审查 + review–fix 循环，核心或中高风险默认）**：需求与工程（含安全、性能、并发与数据一致性、复杂度与分层）双维并行独立审查，连续 2 轮无净进展或陷入设计分歧即停下交由用户决策。
 
-最小完整改动约束有一个[随包来源](../../skills/codebase-design/references/minimal-complete-change.md)：先核对目标、调用链与可复用能力，选择能完整满足约束的简单方案；不以行数、单一实现或固定阶梯否定真实的资源责任、不变量和 I/O 边界。不得借精简省略需求、安全、必要验证或数据保护。
-
-普通 sub-agent 从新上下文开始，按真实依赖与写所有权并行，共享文件和状态有单一协调者，集成者负责组合验收。不使用 team mode，不规定平台并发数字，不维护无 sub-agent fallback；不把 worktree 当作权限沙盒，也不强制每轮更换 reviewer。
-
-讨论、建议和草稿不等于实施许可；本地实现不自动授权 tracker 写入、Git 操作、发布、删除、秘密、权限或生产变更。按具体对象和动作核对已有授权，必要的人工决定不能因自治而省略。
+讨论、规划与草稿不等于实施许可；本地实现不自动授权 tracker 写入、commit、push、PR、删除、权限或生产变更。
 
 ## 3. 状态与知识各有权威位置
 
-需要持久调度时，执行状态只在项目选定的 tracker；计划、交接和运行中的调度视图引用它，不维护第二份可独立更新的状态。普通实现和审查不因缺少 tracker 阻塞，也不要求每个阶段都落盘。
+执行状态只在项目选定的唯一 tracker，普通实现不因缺少 tracker 阻塞。仓库保存稳定系统知识、术语与 ADR。普通项目沿用自身文档协议；明确采用 Knowledge Bundle 时，按 [`okf-bundle.md`](../../skills/dev-docs/references/okf-bundle.md)（OKF v0.3 核心规则）维护，只保留 `type` 必填及按需的溯源、信任与生命周期字段。
 
-仓库保存可复用的系统知识和决定。`setup-power-agent` 补最小入口，`dev-docs` 负责稳定知识的写入与核验，`knowledge-navigation` 由用户显式启动设计或演进检索路径；这些能力按实际缺口组合，不形成固定链。
+## 4. 通用品味与 GPT 条件护栏彻底解耦
 
-普通项目沿用自身文档协议，不强制建立 Bundle。本仓库继续采用 Bundle：Concept 有有效 `type`，ADR 使用历史策略及双向取代关系；验证以实际核验为准，不从文件年龄、结构通过或本文的 accepted 状态推导已验证。历史设计、计划与评估只证明当时范围，不继续充当当前规范或活动状态。
+取消全模型常驻规则（移除 `rules/` 与规则同步脚本）。针对 GPT 系列模型常见的支线加戏、静默兜底、假想兼容、自造安全护栏与提前抽象问题，维护独立短护栏 [`hooks/gpt-guard.md`](../../hooks/gpt-guard.md)，由 `hooks/gpt-guard.cjs` 提供统一的模型检测（`isGptModel`）与托管块操作：
 
-## 4. 固定规则薄适配，不复制动态产品机制
+- **pi / OMP**：`pi-extension/index.mjs` 在 `before_agent_start` 按 `ctx.model` 动态注入或撤回，支持同会话切模。
+- **Codex / Claude Code / Cursor（及共享 hook 的 Factory）**：`hooks/inject.cjs` 非阻塞读取 hook `stdin` JSON 中的模型字段；非 GPT 或无法识别时输出 `{}`（零上下文开销），命中 GPT 时按对应宿主格式输出。
+- **Antigravity**：作为纯 Skill 插件分发，不附带全局常驻规则。
 
-支持 Claude Code、pi、OMP、Codex、Cursor、Factory/Droid、Antigravity 的插件或包入口，不向业务项目复制规则或提供项目规则配置器。`hooks/defaults.cjs` 读取唯一规则源；Claude、Codex、Droid 使用原生 hook，pi/OMP 使用扩展，Cursor 与 Antigravity 使用生成的插件规则。安装、启用、信任和实际送达是不同边界，具体限制见[安装指南](../agent-compatibility.md)。
-
-只有固定约束，没有可切换模式。保留幂等合并与用户已有文本，不复制 Ponytail 的模式恢复、状态栏、额外会话状态或每工具提醒，不改写 provider payload。先观察工具连续调用、恢复、压缩后与新上下文子代理的真实请求，发现具体送达缺口才补注入点；辅助请求单独判断。
-
-本记录不宣布所有宿主均已通过，也不证明减少过度设计或普遍提高任务质量。真实宿主验证使用隔离配置；改用户实际安装、授予信任或修改组织策略仍须对应授权。当前验证入口见[开发指南](../development.md#选择检查)，历史实验保留其版本、失败与未覆盖面。
+单元测试覆盖脚本协议与模型匹配，不等于所有目标宿主实机送达已通过；各宿主实测状态见[宿主兼容性](../agent-compatibility.md)与[Harness 指南](../harness-engineering.md#宿主送达验证记录)。

@@ -1,83 +1,107 @@
 # power-agent
 
-A personal engineering skill list.
+A personal engineering skill set.
 
-Assembled, adapted, and combined from several open-source agent-skill projects around an established workflow: implementation, diagnosis, design, review, delivery, and documentation. Not a general framework, team standard, or ready-to-use product; intended for personal workflows.
+Selected, adapted, and combined from several open-source agent-skill projects into a direct, on-demand engineering toolkit: design, implementation, testing, diagnosis, review, delivery, and documentation. Not a general framework or team standard; tailored to personal workflows.
 
 ## Design choices
 
-- Small tasks go straight to implementation. Specs, tickets, or maps appear only when dependencies, recovery, or coordination need them.
-- Behavior changes start with red/green. Refactoring belongs to the review stage, once behavior is better covered.
-- Diagnosis starts with a tight, red-capable loop that asserts the reported symptom; hypotheses come after that.
-- Review uses two independent axes, requirements and engineering quality. Implementation review is driven by `implement` / `implement-spec` through the review–fix loop; mechanical changes may skip it. The axes are merged only when explicitly requested.
-- Automatic invocation fires as needed; manual entries only run when explicitly invoked. Direction, scope, trade-offs, and acceptance do not transfer to automation.
-- Documentation goes into the project's existing authoritative location. Session notes, plans, and temporary conclusions are not long-term knowledge.
-- Being auto-invocable does not grant permission to commit, push, publish, delete, or change production. Those still need specific authorization.
+- **Complexity discipline and core–periphery layering**: Keep the core minimal, clean, and invariant-driven; keep the periphery flat, direct, and easy to change. Engineering taste lives in `codebase-design` and the implementation/review skills rather than as an always-on global rule for every model.
+- **Small tasks go straight through; review scales with risk**: Small peripheral changes use Tier 1 lightweight checks; core or medium/high-risk changes trigger Tier 2 dual independent reviewers plus a review–fix loop (with a 2-round soft cap before escalating to the user).
+- **Behavior testing and causal diagnosis stay focused**: Automatable behavior changes default to vertical red/green slices; unclear failures start with a tight, red-capable feedback loop before competing hypotheses.
+- **Model-scoped GPT guard**: GPT models tend to over-defend, add unsolicited guards/fallbacks, and over-abstract. A dedicated short guard (`hooks/gpt-guard.md`) is injected via plugin hooks/extensions on `pi`, OMP, Codex, Claude Code, and Cursor **only when a GPT model is detected**, leaving other models untouched.
+- **Clear auto vs. manual boundary**: 12 high-frequency skills are model-invocable; 11 direction-setting workflows are manual-only. Auto-invocation never grants commit, push, publish, delete, or production permissions.
 
 ## How to use it
 
-Describe the result. Automatic skills fire as needed; manual entries require an explicit invocation. There is no fixed stage chain; the implementation entry drives the review–fix loop, and mechanical changes may skip it.
+Describe the desired outcome directly. Auto skills trigger as needed; manual workflows require explicit invocation:
 
-Common entry points, not a required sequence:
-
-- A clear small task or existing issue → `implement`; `proof-oriented-development` selects the evidence for behavior changes.
-- An unclear failure → `diagnosing-bugs`; build the loop before forming a root-cause theory.
-- Unclear goals or disagreement over approach → `grilling`; use `grill-with-docs` when domain documents matter.
-- A deliverable plan → `to-spec` / `to-tickets`; use `wayfinder` first for complex goals.
-- A design or architecture comparison → `codebase-design` / `improve-codebase-architecture`; use `prototype` when running logic or actual UI is needed.
-- Implementation finished → `implement` drives the review–fix loop; use `pr` when a delivery description is needed.
+- Clear task, issue, or bugfix → `implement` (draws on `codebase-design`, `proof-oriented-development`, and `code-review`).
+- Writing behavior tests or auditing fake-green tests → `proof-oriented-development`.
+- Unclear failure or performance regression → `diagnosing-bugs`.
+- Stress-testing an idea → manual `grilling` (combine with `domain-modeling` when terminology or trade-offs matter).
+- Spec, ticket slicing, multi-ticket orchestration, or large decision map → manual `to-spec` / `to-tickets` / `implement-spec` / `wayfinder`.
+- Interface design or architecture audit → `codebase-design` / manual `improve-codebase-architecture` / `prototype`.
+- Delivery and durable docs → `code-review`, `pr`, `dev-docs`.
 
 ## Skills
 
-24 skills: 14 model-invocable and 10 manual.
+23 skills: 12 model-invocable and 11 manual.
 
-### Implementation and repair
-
-| Skill | Purpose | Invocation |
-|---|---|---|
-| [`proof-oriented-development`](skills/proof-oriented-development/SKILL.md) | Implement behavior changes with red/green and risk-matched evidence | Auto |
-| [`diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md) | Find root causes with discriminating evidence; build a red-capable loop first | Auto |
-| [`implement`](skills/implement/SKILL.md) | Complete a clear task or existing issue through implementation, verification, the default review–fix loop, and repair | Auto |
-| [`implement-spec`](skills/implement-spec/SKILL.md) | Run a tracker-backed task graph, drive per-slice review, and verify the integrated result | Auto |
-
-### Goals, design, and investigation
+### Implementation, testing, and diagnosis
 
 | Skill | Purpose | Invocation |
 |---|---|---|
-| [`grilling`](skills/grilling/SKILL.md) | Work the question tree in rounds until shared understanding is confirmed | Auto |
-| [`grill-with-docs`](skills/grill-with-docs/SKILL.md) | Combine grilling with domain-modeling for document-heavy or domain-heavy discussions | Manual |
-| [`domain-modeling`](skills/domain-modeling/SKILL.md) | Maintain terminology, context boundaries, and decision records worth keeping | Auto |
-| [`to-spec`](skills/to-spec/SKILL.md) | Turn a goal into a deliverable, verifiable spec | Manual |
-| [`to-tickets`](skills/to-tickets/SKILL.md) | Slice work by observable outcomes and real dependencies | Manual |
-| [`triage`](skills/triage/SKILL.md) | Assess scope, duplication, missing information, and readiness | Manual |
-| [`wayfinder`](skills/wayfinder/SKILL.md) | Separate decisions from implementation in complex work | Manual |
-| [`codebase-design`](skills/codebase-design/SKILL.md) | Judge whether module depth, resource ownership, and interfaces actually reduce complexity | Auto |
-| [`improve-codebase-architecture`](skills/improve-codebase-architecture/SKILL.md) | Find architecture improvements grounded in actual friction; produce a candidate report | Manual |
+| [`implement`](skills/implement/SKILL.md) | Implement a clear task, issue, or fix with risk-tiered Tier 0/1/2 review | Auto |
+| [`proof-oriented-development`](skills/proof-oriented-development/SKILL.md) | Write behavior tests, choose seams/doubles, run vertical red/green slices, or audit fake-green tests | Auto |
+| [`diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md) | Build a tight red-capable feedback loop first, then isolate root causes with discriminating evidence | Auto |
+| [`implement-spec`](skills/implement-spec/SKILL.md) | Schedule a tracker-backed task graph in parallel slices and verify integrated behavior | Manual |
+
+### Design, planning, and investigation
+
+| Skill | Purpose | Invocation |
+|---|---|---|
+| [`codebase-design`](skills/codebase-design/SKILL.md) | Budget complexity, separate core from periphery, and judge module depth and seams | Auto |
+| [`domain-modeling`](skills/domain-modeling/SKILL.md) | Clarify domain terms, context boundaries, and ADR criteria during discussions | Auto |
 | [`research`](skills/research/SKILL.md) | Resolve technical unknowns with version-matched primary sources | Auto |
-| [`prototype`](skills/prototype/SKILL.md) | Answer a design question with a single-file logic prototype or real UI variants | Auto |
+| [`prototype`](skills/prototype/SKILL.md) | Answer concrete design unknowns with a throwaway logic HTML or UI variant prototype | Auto |
+| [`grilling`](skills/grilling/SKILL.md) | Work a question tree in rounds until shared understanding is confirmed | Manual |
+| [`to-spec`](skills/to-spec/SKILL.md) | Turn a goal into a verifiable spec with explicit non-goals and anti-overengineering boundaries | Manual |
+| [`to-tickets`](skills/to-tickets/SKILL.md) | Slice work into vertical outcomes with real dependencies | Manual |
+| [`wayfinder`](skills/wayfinder/SKILL.md) | Build a low-resolution decision map for large, ambiguous work | Manual |
+| [`triage`](skills/triage/SKILL.md) | Assess incoming issues and external PRs for scope, duplication, and readiness | Manual |
+| [`improve-codebase-architecture`](skills/improve-codebase-architecture/SKILL.md) | Surface real maintenance friction and generate an offline HTML architecture report | Manual |
 
 ### Review and delivery
 
 | Skill | Purpose | Invocation |
 |---|---|---|
-| [`code-review`](skills/code-review/SKILL.md) | Review changes on requirements and engineering axes with locateable evidence | Auto |
-| [`pr`](skills/pr/SKILL.md) | Draft a PR from the actual diff and evidence; publishing needs authorization | Auto |
-| [`wizard`](skills/wizard/SKILL.md) | Generate safe scripts for setup that genuinely needs human input or approval | Auto |
-| [`handoff`](skills/handoff/SKILL.md) | Hand off the goal, evidence, and authoritative state pointer | Manual |
+| [`code-review`](skills/code-review/SKILL.md) | Review changes across requirements plus security, performance, reliability, and complexity | Auto |
+| [`pr`](skills/pr/SKILL.md) | Draft a PR from actual diff and evidence; publishing requires authorization | Auto |
+| [`wizard`](skills/wizard/SKILL.md) | Generate safe interactive scripts for setup requiring human secrets or confirmation | Auto |
+| [`handoff`](skills/handoff/SKILL.md) | Create a compact portable handoff snapshot pointing to authoritative state | Manual |
 
 ### Knowledge and meta-skills
 
 | Skill | Purpose | Invocation |
 |---|---|---|
-| [`dev-docs`](skills/dev-docs/SKILL.md) | Write, revise, and verify durable development knowledge | Auto |
-| [`knowledge-navigation`](skills/knowledge-navigation/SKILL.md) | Design or evolve repository knowledge retrieval paths | Manual |
-| [`writing-for-agents`](skills/writing-for-agents/SKILL.md) | Write skills, AGENTS.md, and reference material that change agent decisions | Auto |
-| [`retro`](skills/retro/SKILL.md) | Improve the harness from session or project evidence instead of stacking prohibitions | Manual |
-| [`setup-power-agent`](skills/setup-power-agent/SKILL.md) | Fill the minimum agent entrypoint, tracker, and domain pointers | Manual |
+| [`dev-docs`](skills/dev-docs/SKILL.md) | Write, revise, and verify durable development docs (optional OKF v0.3 bundle support) | Auto |
+| [`writing-for-agents`](skills/writing-for-agents/SKILL.md) | Author concise, high-leverage skills, AGENTS.md, and reference docs | Auto |
+| [`knowledge-navigation`](skills/knowledge-navigation/SKILL.md) | Design or evolve repository knowledge navigation from real tasks | Manual |
+| [`retro`](skills/retro/SKILL.md) | Diagnose and improve the agent harness from session or project evidence | Manual |
+| [`setup-power-agent`](skills/setup-power-agent/SKILL.md) | Minimally initialize agent entrypoints, tracker config, and domain pointers | Manual |
 
 ## Installation
 
-Install the whole bundle; standalone skill installation is not supported. Host-specific steps, version limits, and trust conditions are in [host compatibility](docs/agent-compatibility.md).
+Install the full bundle; standalone skill installation is not supported. Host setup, GPT guard behavior, and verification limits are documented in [host compatibility](docs/agent-compatibility.md).
+
+### pi
+
+```bash
+pi install git:github.com/Linfee/power-agent
+# Project-scoped install; --approve trusts this project for the command
+pi install git:github.com/Linfee/power-agent --local --approve
+```
+
+`pi-extension/index.mjs` inspects `ctx.model` on `before_agent_start`, injecting the GPT guard on GPT turns and stripping it automatically when switching back to non-GPT models.
+
+### OMP
+
+```bash
+omp plugin install github:Linfee/power-agent
+omp plugin list
+```
+
+Shares the same extension as `pi` for per-turn model-aware GPT guard injection.
+
+### Codex
+
+```bash
+codex plugin marketplace add Linfee/power-agent
+codex plugin add power-agent@power-agent
+```
+
+`hooks/codex.json` reads the model from hook `stdin` on `SessionStart` / `SubagentStart` and injects the GPT guard conditionally. Non-managed hooks require trust review in `/hooks`.
 
 ### Claude Code
 
@@ -88,7 +112,11 @@ claude plugin install power-agent@power-agent --scope user
 claude plugin install power-agent@power-agent --scope project
 ```
 
-The repository includes a marketplace catalog and `.claude-plugin/plugin.json`. After installation, verify plugin, hook, and skill loading in a new session; catalog validation is not runtime validation of every host.
+`hooks/hooks.json` inspects `stdin.model` on `SessionStart`: standard Claude sessions receive `{}` (zero prompt overhead), while GPT models routed through custom gateways receive the guard.
+
+### Cursor
+
+Personal installs go through Cursor Marketplace; Teams/Enterprise admins can import this repository under **Dashboard → Plugins & MCPs → Import from Repo**. The plugin uses `hooks/cursor.json` for model-scoped GPT guard injection instead of an always-on `.mdc` rule. Note the upstream Cursor issue where `disable-model-invocation: true` skills may be hidden from the command palette in some versions.
 
 ### Antigravity
 
@@ -97,77 +125,39 @@ agy plugin install https://github.com/Linfee/power-agent
 agy plugin list --json
 ```
 
-The repository includes `.antigravity-plugin/plugin.json`; skills are discovered from `skills/`, and the always-on rule is generated to `rules/AGENTS.md`. After installation, verify skill, rule, and ordinary sub-agent loading in a new session; `agy plugin list --json` only proves plugin registration.
+Pure skill plugin (`.antigravity-plugin/plugin.json` + `skills/`) with no global always-on rules.
 
-### Codex
-
-```bash
-codex plugin marketplace add Linfee/power-agent
-codex plugin add power-agent@power-agent
-```
-
-Start a new session after installation; the desktop app's Plugins page shows enablement. Non-managed hooks must be reviewed and trusted in `/hooks`, and re-reviewed after definition changes. The IDE extension does not support plugins; successful marketplace registration does not prove that skills or rules were delivered.
-
-### OMP
-
-```bash
-omp plugin install github:Linfee/power-agent
-omp plugin list
-```
-
-Installation writes host configuration and initializes the extension in a new session; `omp plugin list` confirms that the plugin is registered and enabled.
-
-### pi
-
-```bash
-pi install git:github.com/Linfee/power-agent
-# Project-scoped install; --approve trusts this project for the command
-pi install git:github.com/Linfee/power-agent --local --approve
-```
-
-Use `pi list --approve` to include project-scoped packages. Personal scope writes host settings; `--local` writes project settings, and a project package loads only after the host trusts the project.
-
-### Cursor
-
-Personal installation goes through Cursor Marketplace: search for Power-Agent in **Customize** and install it. Availability depends on the target version; a public Git repository alone is not a personal plugin source.
-
-Teams and Enterprise admins can import the public repository through **Dashboard → Plugins & MCPs → Import from Repo**, then install from Customize. On some versions, skills with `disable-model-invocation: true` disappear from the command menu; verify against the target version.
-
-### Droid
+### Factory / Droid
 
 ```bash
 droid plugin marketplace add https://github.com/Linfee/power-agent
 droid plugin install power-agent@power-agent --scope user
-# Or share configuration with a project
-droid plugin install power-agent@power-agent --scope project
 ```
 
-## Development
+Shares `hooks/hooks.json` (GPT-only conditional injection); live host execution remains unverified.
 
-Maintenance follows the same rules the list asks agents to use: state the behavior gap, change the skill, then run structural checks and only the necessary real-world scenarios. See [development](docs/development.md) and [skill design](docs/skill-and-harness-design.md).
+## Development
 
 ```bash
 python3 scripts/check-description-length.py
 bash scripts/check-invocation-consistency.sh
 python3 scripts/check-skill-references.py
 node --test tests/*.test.cjs
-node scripts/sync-plugin-rules.cjs --check
 ```
 
-Script and behavioral changes also need evidence exercising their actual contract; reachable references alone do not prove execution.
+See [development](docs/development.md) and [skill design](docs/skill-and-harness-design.md).
 
 ## Status
 
-Personal use, continuously adjusted. No promise of a stable API, backward compatibility, or fitness for every team. Skill count, invocation modes, and content may change. The current baseline is [ADR-0014](docs/adr/0014-current-baseline.md); earlier ADR numbers and history remain in Git history, while archived bodies were removed and are not current instructions.
+Personal use, continuously evolving; no stability or team-wide guarantees. Current baseline: [ADR-0014](docs/adr/0014-current-baseline.md).
 
 ## Sources and license
 
-Not designed from scratch. Main references:
-
 - [Matt Pocock Skills](https://github.com/mattpocock/skills), MIT; pinned source `4ae2317ddb22b046e26455e4f9c9b3aaaf62212d`.
 - [superpowers](https://github.com/obra/superpowers), Jesse Vincent, MIT.
-- [Ponytail](https://github.com/DietrichGebert/ponytail/tree/96608e078b2d5ea607c5c3b8b5a54d1c1fba6846) v5.3.3, DietrichGebert, MIT; minimal-change and host-integration inspiration, with no separate Ponytail install.
+- [Ponytail](https://github.com/DietrichGebert/ponytail/tree/96608e078b2d5ea607c5c3b8b5a54d1c1fba6846) v5.3.3, DietrichGebert, MIT (host integration and safe managed-block merging inspiration).
 - PR visual guidance retains Dex Horthy / HumanLayer `show-me` credits.
-- [Harness Engineering](https://openai.com/index/harness-engineering/) is a methodological reference, not MIT-licensed software copied into this bundle.
+- [Open Knowledge Format (OKF)](https://okf.md) v0.3 as an optional knowledge bundle reference.
+- [Harness Engineering](https://openai.com/index/harness-engineering/) as a methodological reference, not MIT-licensed code.
 
-Per-skill sources and trade-offs were recorded in the historical fusion design, now removed with the archive; the record remains available in Git history. Third-party notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). License terms are in [LICENSE](LICENSE).
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [LICENSE](LICENSE).
