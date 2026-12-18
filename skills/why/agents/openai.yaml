@@ -1,0 +1,3 @@
+interface:
+  display_name: "Why"
+  short_description: "Explain design rationale and history from git commits, PRs, and records"

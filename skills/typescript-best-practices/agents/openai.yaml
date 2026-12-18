@@ -1,0 +1,6 @@
+interface:
+  display_name: "TypeScript Best Practices"
+  short_description: "Type-safe TypeScript rules for discriminated unions, branded types, schemas, and narrowing"
+
+policy:
+  allow_implicit_invocation: false

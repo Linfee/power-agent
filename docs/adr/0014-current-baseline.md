@@ -1,6 +1,7 @@
 ---
 type: Decision
-status: accepted
+status: superseded
+superseded_by: 0015-pstack-mode-baseline.md
 verification:
   strategy: historical
 sources:

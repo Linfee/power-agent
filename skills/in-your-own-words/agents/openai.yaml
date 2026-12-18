@@ -1,0 +1,6 @@
+interface:
+  display_name: "In Your Own Words"
+  short_description: "Restate the user's goal and problem in your own words before acting"
+
+policy:
+  allow_implicit_invocation: false

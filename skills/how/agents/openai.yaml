@@ -1,0 +1,6 @@
+interface:
+  display_name: "How"
+  short_description: "Spawn a read-only explorer to build a clean architectural mental model"
+
+policy:
+  allow_implicit_invocation: false

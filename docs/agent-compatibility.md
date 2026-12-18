@@ -6,13 +6,15 @@ scope:
 
 # 宿主兼容性与安装
 
-Power-Agent 以**单个插件或包**向 `pi`、OMP、Codex、Claude Code、Cursor、Antigravity 和 Factory/Droid 分发全部 23 个 Skill。通用工程品味已下沉到 `codebase-design`、`implement` 与 `code-review`，**不再向所有模型注入全局常驻规则**；插件运行时 hook / 扩展仅用于在检测到 GPT 系列模型时注入 [`hooks/gpt-guard.md`](../hooks/gpt-guard.md)。
+Power-Agent 以**单个插件或包**向 `pi`、OMP、Codex、Claude Code、Cursor、Antigravity 和 Factory/Droid 分发全部 42 个 Skill。通用工程品味与工作流收敛在 `skills/pa/`（含内置核心模块与原则卡），**不再向所有模型注入全局常驻规则**；插件运行时 hook / 扩展仅用于在检测到 GPT 系列模型时注入 [`hooks/gpt-guard.md`](../hooks/gpt-guard.md)。
 
 安装前请审查插件代码与宿主信任范围（hook 与扩展会执行本地代码）。安装或 manifest 校验通过不等于实机送达已验证，各宿主当前验证状态见 [Harness 指南](harness-engineering.md#宿主送达验证记录)。
 
 ## 安装后的调用范围
 
-11 个手动入口为：`grilling`、`implement-spec`、`to-spec`、`to-tickets`、`wayfinder`、`triage`、`improve-codebase-architecture`、`handoff`、`retro`、`knowledge-navigation`、`setup-power-agent`；其余 12 个允许模型自动调用。手动入口同时声明 `disable-model-invocation: true` 与 Codex `agents/openai.yaml` 的 `policy.allow_implicit_invocation: false`。
+34 个手动入口为：`pa`、`pa-help`、`codebase-design`、`diagnosing-bugs`、`proof-oriented-development`、`code-review`、`pa-arena`、`pa-interrogate`、`pa-swarm`、`pa-figure-it-out`、`pa-show-me-your-work`、`how`、`teach`、`blast-radius`、`in-your-own-words`、`reframe`、`sharpen`、`ketchup`、`bro`、`technical-writing`、`typescript-best-practices`、`verify-harness`、`formal-verify`、`pa-handoff`、`recall`、`reflect`、`correct`、`no-prose`、`automate-me`、`grilling`、`triage`、`improve-codebase-architecture`、`knowledge-navigation`、`setup-power-agent`；其余 8 个（`why`、`domain-modeling`、`dev-docs`、`research`、`prototype`、`pr`、`wizard`、`writing-for-agents`）允许模型自动调用（用户亦可手动调用）。手动入口同时声明 `disable-model-invocation: true` 与 Codex `agents/openai.yaml` 的 `policy.allow_implicit_invocation: false`。
+
+9 个内置模块（4 核心内核：`codebase-design`、`diagnosing-bugs`、`proof-oriented-development`、`code-review`；5 个带 `pa-` 前缀防撞重武器：`pa-arena`、`pa-interrogate`、`pa-swarm`、`pa-figure-it-out`、`pa-show-me-your-work`）的正文及附带 `references/`、`scripts/` 以 `skills/pa/modules/<name>/MODULE.md` 为唯一真源同步到各自独立目录，因此无论经由 `/pa` 模式还是直接手敲独立命令，都不依赖跨 Skill 目录读取，也不触碰 Claude Code `Skill` 工具对 `disable-model-invocation` 的拦截。`pa-handoff` 同样带 `pa-` 前缀以避开部分宿主内置的 `handoff` 命令。
 
 ## GPT 条件护栏矩阵（优先支持前 5 类宿主）
 

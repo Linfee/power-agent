@@ -1,0 +1,6 @@
+interface:
+  display_name: "PA Swarm"
+  short_description: "Fan out parallel workers across slices or races and aggregate verified results"
+
+policy:
+  allow_implicit_invocation: false

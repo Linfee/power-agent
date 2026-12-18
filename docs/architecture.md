@@ -6,43 +6,38 @@ scope:
 
 # 系统架构
 
-Power-Agent 是以 Matt 轻量工程方法为主干、按需组合的 23 项工程 Skill 集合。当前基线决定见 [ADR-0014](adr/0014-current-baseline.md)。
+Power-Agent V2 以 `pstack` 的「主 Mode + Playbooks + 渐进 Principles + 显式 Worker 契约 + 实证闭环」为主干，融合 Power-Agent 的核心—外围工程品味、Tier 0/1/2 正交风险分级、前置领域探索与 GPT 条件化护栏，共 **42 项整包工程 Skill**。当前基线决定见 [ADR-0015](adr/0015-pstack-mode-baseline.md)。
 
 ## 能力边界
 
 |范围|入口|承重判断|
 |---|---|---|
-|工程内核|`implement`、`proof-oriented-development`、`code-review`、`diagnosing-bugs`、`codebase-design`|复杂度与核心—外围分层、风险分级审查、行为测试与 Red/Green、紧反馈环因果定位|
-|目标与领域|`grilling`、`domain-modeling`|问题树逐轮确认、术语一致性、ADR 三条件|
-|规划与调度|`to-spec`、`to-tickets`、`implement-spec`、`triage`、`wayfinder`|小任务直接做；必要时用边界红线 spec、垂直切片与单一协调者推进|
-|探索与交付|`improve-codebase-architecture`、`research`、`prototype`、`pr`、`wizard`|真实摩擦报告、一手来源调研、可丢弃原型、证据化 PR、安全人工向导|
-|协作与元能力|`handoff`、`writing-for-agents`、`retro`|权威指针交接、简洁高杠杆指令、从摩擦机械化改进 Harness|
-|项目知识|`dev-docs`、`knowledge-navigation`、`setup-power-agent`|稳定事实与 OKF v0.3 轻量 Bundle、真实检索路径、最小入口初始化|
+|主工程模式与向导|`pa`（含 `worker.md`、24 条 Principles、21 条 Playbooks、9 个内置模块）、`pa-help`|统一任务路由、渐进一对一原则卡、Playbook × 风险正交、自主推进与合入纪律、帮助选型不抢跑|
+|核心工程快捷入口（与 `pa` 单真源同步）|`codebase-design`、`diagnosing-bugs`、`proof-oriented-development`、`code-review`|数据结构与两套形状先行、核心—外围分层、紧反馈环与前提熔断、行为切片、双维审查与可选 `review-package` CLI|
+|重型协作与取证（带 `pa-` 前缀单真源同步）|`pa-arena`、`pa-interrogate`、`pa-swarm`、`pa-figure-it-out`、`pa-show-me-your-work`|防撞宿主内置命令；多方案竞争嫁接、运行态对抗证伪、并行扇出、动态实验工作流、append-only 决策账本|
+|无重叠自动入口（8 个）|`why`、`domain-modeling`、`dev-docs`、`research`、`prototype`、`pr`、`wizard`、`writing-for-agents`|提交史查动机、术语与 ADR 三条件、OKF v0.3 文档、一手调研、可丢弃原型、40 行 PR 简报、安全脚本、Skill 维护|
+|深查、教学、验证与思考打磨|`how`、`teach`、`blast-radius`、`verify-harness`、`formal-verify`、`typescript-best-practices`、`in-your-own-words`、`reframe`、`sharpen`、`grilling`|只读探索、渐进教学、diff 外实跑证明、端到端与形式化验证闭环、TS 强类型、问题树对齐与 prompt 升维|
+|播报、恢复、演化与仓库维护|`ketchup`、`bro`、`technical-writing`、`pa-handoff`、`recall`、`reflect`、`correct`、`no-prose`、`automate-me`、`triage`、`improve-codebase-architecture`、`knowledge-navigation`、`setup-power-agent`|大白话播报、主动交接与现场重建、会话沉淀/结构消错/盲测消融/习惯反哺、分诊与架构摩擦审计|
 
-## 整包组合
+## 整包组合与单真源同步
 
-23 个目录平铺在 `skills/`：12 个允许模型调用，11 个仅手动调用（`grilling`、`implement-spec`、`to-spec`、`to-tickets`、`wayfinder`、`triage`、`improve-codebase-architecture`、`handoff`、`retro`、`knowledge-navigation`、`setup-power-agent`）。
+42 个目录平铺在 `skills/`：8 个允许模型调用，34 个仅手动调用。
 
-不承诺单 Skill 独立安装，不设置品牌 router。自动能力之间可具名复用单一权威判断（例如 `implement`、`implement-spec`、`diagnosing-bugs` 共享 `proof-oriented-development`；设计、实现与审查共享 `codebase-design`）；任何 Skill 不自动调用或绕道读取手动入口。支持文件与脚本相对实际安装位置解析。
+- **模式内部支持文件**：24 条精简 Principles、21 条 Playbooks、`worker.md`、性能核验单与注释整洁检查均留在 `skills/pa/` 内作为普通 Markdown，不占 Skill 名额、不污染宿主 `/` 菜单。
+- **9 个目录模块单真源同步**：4 个核心工程内核（`codebase-design`、`diagnosing-bugs`、`proof-oriented-development`、`code-review`）与 5 个带 `pa-` 前缀重武器（`pa-arena`、`pa-interrogate`、`pa-swarm`、`pa-figure-it-out`、`pa-show-me-your-work`）以 `skills/pa/modules/<name>/MODULE.md` 及同目录 `references/`、`scripts/` 为唯一真源，由 `scripts/sync-pa-modules.py` 同步到各自独立手动 Skill。使用 `MODULE.md` 防止宿主二次发现，同时保证 Mode 内部只读自己目录、独立手敲完全自包含、避开内置 `/swarm` 等命令冲突与 Claude Code `Skill` 工具拦截。
+- **薄入口按需披露**：`verify-harness`、`formal-verify` 将新建与巡检拆到 `references/create.md` 与 `references/maintain.md`；`pa-help` 将全量目录放在 `references/catalog.md`；不引入外部重型编译工具（如 `statechart` 3.3 MB 源码）。
+- **单向可达性**：自动能力之间可具名复用单一权威判断；任何 Skill 不直接调用手动入口。支持文件与脚本相对实际安装位置解析。
 
 ## 工程品味与 GPT 条件护栏分离
 
-- **通用工程品味**（复杂度收益匹配、核心—外围分层、用结构消除防御、深模块与删除测试）全部放在 [`codebase-design`](../skills/codebase-design/SKILL.md) 并在实现与审查入口按需消费，**不作为全局常驻规则注入所有模型**。
+- **通用工程品味**收敛在 `skills/pa/`（含内置核心模块与原则卡）中按需加载，**不作为全局常驻规则注入所有模型**。
 - **GPT 专属护栏**维护在 [`hooks/gpt-guard.md`](../hooks/gpt-guard.md)，由 `hooks/gpt-guard.cjs` 统一判定模型并生成托管块：
   - `pi` / OMP 通过 `pi-extension/index.mjs` 在每轮 `before_agent_start` 动态注入与撤回；
   - Codex（`hooks/codex.json`）、Claude Code（`hooks/hooks.json`）、Cursor（`hooks/cursor.json`）及共享 `hooks/hooks.json` 的 Factory/Droid 由 `hooks/inject.cjs` 读取 hook `stdin` 中的模型字段，仅命中 GPT 时注入，非 GPT 输出 `{}`；
   - Antigravity 作为纯 Skill 插件分发，无常驻规则文件。
 
-## 执行状态与知识
+## 宿主无关 Sub-agent 与自主边界
 
-有持久任务图时，执行状态以项目选定的唯一 tracker 为准；普通实现不因缺少 tracker 受阻。仓库保存长期有效的系统事实、术语与 ADR。普通项目沿用自身文档协议；采用 Knowledge Bundle 时按 [`okf-bundle.md`](../skills/dev-docs/references/okf-bundle.md)（OKF v0.3 核心规则）维护。
+完整使用并行切片、多方案竞争与独立审查的宿主需支持普通 sub-agent（任务传入、新上下文执行、结果收集）。正文不硬编码任何宿主专属模型名或命令；多模型竞争与交叉复核在支持多模型的宿主优先跨厂商，在单模型宿主自动降级为独立新上下文 + 不同优化视角。
 
-## 宿主与 Sub-agent
-
-完整使用并行切片、双独立审查与后台调研的宿主需支持普通 sub-agent（任务传入、新上下文执行、结果收集）。并行由真实依赖和写所有权决定，共享写入由单一协调者收口，不依赖 team mode 或固定并发上限。
-
-## 证据、分级审查与授权
-
-可自动验证的行为变更默认 Red/Green 纵向切片；重构留到审查阶段。`implement` 结合是否触及核心层与改动风险在 Tier 0（跳过）/ Tier 1（外围小改动轻量核对）/ Tier 2（核心或中高风险双独立 reviewer + review–fix 循环，连续 2 轮无净进展即交人决策）间分级执行；`code-review` 显性检查需求符合性及正确性、安全与权限、性能与资源、并发与数据一致性、复杂度与分层、测试有效性。
-
-dirty working tree 可直接验证；只有 commit/push/PR 等动作需要提交绑定与明确授权。讨论、规划与草稿不自动授权实施或外部副作用。
+进入明确实施任务或 `pa` 模式后，可逆工程动作自主推进，交付流程直接开 ready PR，`autopilot-full` / `shipping` 在经独立 Swarm 实证且守住用户门禁后合入；强推共享分支、生产部署、不可逆删数据、真实密钥/权限变更及越界外部发消息始终停手确认；纯讨论、调查与计划请求不擅自改代码。

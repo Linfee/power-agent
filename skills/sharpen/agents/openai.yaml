@@ -1,0 +1,6 @@
+interface:
+  display_name: "Sharpen"
+  short_description: "Deepen a task with raw sources, expert methods, and external proof before rewriting the prompt"
+
+policy:
+  allow_implicit_invocation: false

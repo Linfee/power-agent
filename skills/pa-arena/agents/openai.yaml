@@ -1,0 +1,6 @@
+interface:
+  display_name: "PA Arena"
+  short_description: "Run parallel candidate solutions, cross-judge, pick a base, and graft improvements"
+
+policy:
+  allow_implicit_invocation: false

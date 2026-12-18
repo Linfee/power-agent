@@ -1,0 +1,6 @@
+interface:
+  display_name: "PA Interrogate"
+  short_description: "Adversarial runtime review where only executed reproductions survive"
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,6 @@
+interface:
+  display_name: "PA Help"
+  short_description: "Guide choosing the right Power-Agent skill or playbook and return a ready-to-send prompt"
+
+policy:
+  allow_implicit_invocation: false

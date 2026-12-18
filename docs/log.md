@@ -2,6 +2,12 @@
 
 > 归档正文已从仓库移除；以下记录中的归档名称仅用于追溯历史，不再链接到文件。
 
+## 2026-12-17
+
+- **V2 基线重构（ADR-0015，版本升至 `0.5.0`）**：以 `pstack`（`cursor/plugins/pstack` v0.15.51，`21fd23b108e61ccfbc99f48a07a3168dbec8e052`，MIT）为主干骨架并全面去 Cursor 化，新增主工程模式 `skills/pa/`（含 `worker.md` 子代理启动契约、**24 条精简一对一 `principles/*.md`**、**21 条完整宿主无关 `playbooks/*.md`**（含分立的 `autopilot-full.md` / `autopilot-stack.md`，且 `multi-phase-plan.md` 吸收原 `to-spec` 的边界与 Non-goals 红线）、性能测量核验单与注释整洁检查），并与 Power-Agent 的核心—外围分层、Tier 0/1/2 风险分级实现正交融合。
+- **9 个目录模块单真源同步与防撞前缀**：将 4 个核心工程内核（`codebase-design`、`diagnosing-bugs`、`proof-oriented-development`、`code-review`，承接 `review-package` CLI）与 5 个带 `pa-` 前缀的高投入重武器（`pa-arena`、`pa-interrogate`、`pa-swarm`、`pa-figure-it-out`、`pa-show-me-your-work`，承接 `scripts/log.sh` 与 TSV 模板）统一迁入 `skills/pa/modules/<name>/MODULE.md`（及同目录 `references/`、`scripts/`），通过 `scripts/sync-pa-modules.py`（及 `--check` 校验与回归测试）全量同步到独立手动快捷目录，彻底避开宿主内置命令冲突、二次发现、跨目录读取与 `disable-model-invocation` 拦截。
+- **入口收敛、精简退役与自主边界**：全仓收敛为 **42 个 Skill（8 自动 / 34 手动）**；退役 `implement`、`to-spec`、`to-tickets`、`implement-spec`、`wayfinder` 与旧 `retro`；拆出 `reflect`、`correct`、`no-prose`，新增 `automate-me`；原 `handoff` 改名 `pa-handoff`（避撞内置命令）并拆出对称的 `recall`；落地薄入口验证设施 `verify-harness` 与 `formal-verify`（不引入 `statechart` 3.3 MB 外部编译器源码）；新增 `pa-help`、`why`（自动）、`how`、`teach`、`blast-radius`、`in-your-own-words`、`reframe`、`sharpen`、`ketchup`、`bro`、`technical-writing`、`typescript-best-practices`；自主边界向原版 `pstack` 看齐（可逆工程与约定 PR 交付自主推进，`autopilot-full` / `shipping` 独立验通后合入，不可逆高外溢操作始终停手确认）；保留 GPT 专属条件护栏。
+
 ## 2026-12-02
 
 - **全仓精简与去法务化重构**：重写 22 个 Skill 正文，大幅压缩跨文件重复的防御性措辞与超长段落；以“复杂度收益匹配 + 核心—外围分层 + 用结构消除防御”重写 `codebase-design` 并下沉给实现与审查入口。

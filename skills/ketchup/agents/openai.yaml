@@ -1,0 +1,6 @@
+interface:
+  display_name: "Ketchup"
+  short_description: "Catch up on what changed in plain words and visuals, with every pending decision ready to call"
+
+policy:
+  allow_implicit_invocation: false

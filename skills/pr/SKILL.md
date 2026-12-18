@@ -11,7 +11,7 @@ metadata:
 
 # Pull Request
 
-基于目标分支与真实 diff 写一份评审者一眼能懂的 PR 说明，使用项目领域语言。默认按 **Summary / Evidence / Merge Danger** 组织，不为凑结构填无关内容。
+基于目标分支与真实 diff 写一份评审者一分钟能看懂的 PR 简报，使用项目领域语言。常规变更尽量控制在 **40 行以内**（长日志、全量轮次表和大数据表放独立文件或 PR 评论并附链接），按 **Summary（Why / What changed / Scope / Tradeoffs） / Evidence / Merge Danger（Blast Radius）** 组织，省略空节，不为凑结构填废话。
 
 ## Summary：选最省力的视图
 
@@ -53,4 +53,5 @@ metadata:
 
 ## 草稿与发布
 
-本地草稿直接交付；push、创建或更新 PR 须有明确授权。动作前核对远端、分支、实际提交与工作树，防止带入无关改动或密钥。署名见 [CREDITS.md](CREDITS.md)。
+- 本地整理提交与起草 PR 简报直接完成；若用户本轮请求已明确覆盖创建或更新 PR（如「修完直接开 PR」），核对目标远端、分支、提交与工作树无无关改动或密钥后，直接推送并以 ready PR 发布（除非用户要求 draft）。
+- 未获明确发布指示时交付本地草稿与分支摘要；任何情况下禁止未经确认强推共享分支或直接合并主干。署名见 [CREDITS.md](CREDITS.md)。

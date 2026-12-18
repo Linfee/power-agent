@@ -6,7 +6,7 @@ scope:
 
 # Harness Engineering 体系设计
 
-Power-Agent 的 Harness 让环境、知识与验证对 Agent 清晰可达，用机械检查守住确定边界，不在 Prompt 里堆叠流程仪式。当前基线见 [ADR-0014](adr/0014-current-baseline.md)。
+Power-Agent 的 Harness 让环境、知识与验证对 Agent 清晰可达，用机械检查守住确定边界，不在 Prompt 里堆叠流程仪式。当前基线见 [ADR-0015](adr/0015-pstack-mode-baseline.md)。
 
 ## 参考来源
 
@@ -20,12 +20,12 @@ Power-Agent 的 Harness 让环境、知识与验证对 Agent 清晰可达，用�
 
 Agent 无法读取、查询或执行的事实不能稳定约束结果。高价值约定优先放进代码、类型、测试、linter、命令帮助和可查询文档；`AGENTS.md` 是地图不是百科全书，专门知识按需披露。
 
-**品味与模型补丁分离**：跨模型的工程品味下沉在 `codebase-design`、`implement` 与 `code-review`，只在设计与实现阶段进入上下文；运行时 hook / 扩展只承担一件事——在 `pi` / OMP / Codex / Claude Code / Cursor 上检测到 GPT 系列模型时注入极短的 [`hooks/gpt-guard.md`](../hooks/gpt-guard.md)，防止 GPT 过度防御、自行加戏、静默兜底与提前抽象，其他模型保持零污染。
+**品味与模型补丁分离**：跨模型的工程品味下沉在 `skills/pa/`（含内置核心模块与原则卡），按需进入上下文；运行时 hook / 扩展只承担一件事——在 `pi` / OMP / Codex / Claude Code / Cursor 上检测到 GPT 系列模型时注入极短的 [`hooks/gpt-guard.md`](../hooks/gpt-guard.md)，防止 GPT 过度防御、自行加戏、静默兜底与提前抽象，其他模型保持零污染。
 
 ## 机械化边界与证据优先
 
 - 确定、重复、机器可裁决的约束交给 schema、类型、lint、测试或脚本，不长期堆在文字指令里。
-- 完成声明绑定实际运行或观察证据，不拿静态结构通过、模型自评或口头复述当结果证明。dirty working tree 可直接验证；只有 commit / PR / 合并等动作需要绑定提交并确认授权。
+- 完成声明绑定实际运行或观察证据，不拿静态结构通过、模型自评或口头复述当结果证明。dirty working tree 可直接验证；可逆本地提交与约定 PR 交付自主推进，强推共享分支、部署、删数据、密钥与越界外部发消息须停手确认。
 - **反熵与定期瘦身**：模型升级后定期审视哪些文字已成为 no-op、哪些防御句重复堆叠、哪些检查可机械化，删掉不改善结果的层。
 
 ## 宿主送达验证记录

@@ -1,0 +1,6 @@
+interface:
+  display_name: "PA Handoff"
+  short_description: "Create a compact portable handoff snapshot pointing to authoritative state"
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Recall"
+  short_description: "Reconstruct recent working context from transcripts, shared records, and live git state"
+
+policy:
+  allow_implicit_invocation: false

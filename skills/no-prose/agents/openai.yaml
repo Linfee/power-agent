@@ -1,0 +1,6 @@
+interface:
+  display_name: "No Prose"
+  short_description: "Replace enforceable agent prose with code, types, lints, or tests and prune survivors by blinded ablation"
+
+policy:
+  allow_implicit_invocation: false

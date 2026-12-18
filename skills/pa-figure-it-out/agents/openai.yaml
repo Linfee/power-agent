@@ -1,0 +1,6 @@
+interface:
+  display_name: "PA Figure It Out"
+  short_description: "Design an auditable workflow for large unfamiliar work and run it unit by unit"
+
+policy:
+  allow_implicit_invocation: false

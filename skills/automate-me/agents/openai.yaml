@@ -1,0 +1,6 @@
+interface:
+  display_name: "Automate Me"
+  short_description: "Mine recent transcripts for recurring personal conventions and update or draft a mode skill"
+
+policy:
+  allow_implicit_invocation: false

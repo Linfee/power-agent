@@ -12,7 +12,7 @@ disable-model-invocation: true
 
 动手前先查实四件事：
 - **加载链与入口**：宿主实际加载哪些 `AGENTS.md` / `CLAUDE.md`？哪份是权威正文、哪份只是转引？（如 `CLAUDE.md` 转引 `AGENTS.md`，只改后者。）
-- **构建与 tracker**：构建、测试、检查命令在哪？是否已有 tracker 配置或本地任务目录？Git remote 指向哪家服务，是否为 fork？
+- **构建、验证与 tracker**：构建、测试、检查命令在哪？是否已有项目级端到端验证脚本或本地验证 Skill（若无，记为缺口供用户后续建立）？是否已有 tracker 配置或本地任务目录？Git remote 指向哪家服务，是否为 fork？
 - **领域与文档协议**：现有 glossary、`CONTEXT.md`、ADR 与文档索引在哪？是否采用 Knowledge Bundle？保留既有位置与名称，不强迫迁移。
 - **真实消费者**：哪些已安装入口真正需要 tracker、分诊角色或领域指针？
 

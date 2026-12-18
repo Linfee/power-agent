@@ -1,0 +1,6 @@
+interface:
+  display_name: "Power-Agent Mode"
+  short_description: "Full engineering mode with playbooks, principles, and risk-tiered verification"
+
+policy:
+  allow_implicit_invocation: false
