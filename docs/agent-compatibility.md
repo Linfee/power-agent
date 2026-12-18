@@ -6,15 +6,33 @@ scope:
 
 # 宿主兼容性与安装
 
-Power-Agent 以**单个插件或包**向 `pi`、OMP、Codex、Claude Code、Cursor、Antigravity 和 Factory/Droid 分发全部 42 个 Skill。通用工程品味与工作流收敛在 `skills/pa/`（含内置核心模块与原则卡），**不再向所有模型注入全局常驻规则**；插件运行时 hook / 扩展仅用于在检测到 GPT 系列模型时注入 [`hooks/gpt-guard.md`](../hooks/gpt-guard.md)。
+Power-Agent 以**单个插件或包**向 `pi`、OMP、Codex、Claude Code、Cursor、Antigravity 和 Factory/Droid 分发全部 43 个 Skill。通用工程品味与工作流收敛在 `skills/pa/`（含内置核心模块与原则卡），**不再向所有模型注入全局常驻规则**；插件运行时 hook / 扩展仅用于在检测到 GPT 系列模型时注入 [`hooks/gpt-guard.md`](../hooks/gpt-guard.md)。
 
 安装前请审查插件代码与宿主信任范围（hook 与扩展会执行本地代码）。安装或 manifest 校验通过不等于实机送达已验证，各宿主当前验证状态见 [Harness 指南](harness-engineering.md#宿主送达验证记录)。
 
 ## 安装后的调用范围
 
-34 个手动入口为：`pa`、`pa-help`、`codebase-design`、`diagnosing-bugs`、`proof-oriented-development`、`code-review`、`pa-arena`、`pa-interrogate`、`pa-swarm`、`pa-figure-it-out`、`pa-show-me-your-work`、`how`、`teach`、`blast-radius`、`in-your-own-words`、`reframe`、`sharpen`、`ketchup`、`bro`、`technical-writing`、`typescript-best-practices`、`verify-harness`、`formal-verify`、`pa-handoff`、`recall`、`reflect`、`correct`、`no-prose`、`automate-me`、`grilling`、`triage`、`improve-codebase-architecture`、`knowledge-navigation`、`setup-power-agent`；其余 8 个（`why`、`domain-modeling`、`dev-docs`、`research`、`prototype`、`pr`、`wizard`、`writing-for-agents`）允许模型自动调用（用户亦可手动调用）。手动入口同时声明 `disable-model-invocation: true` 与 Codex `agents/openai.yaml` 的 `policy.allow_implicit_invocation: false`。
+35 个手动入口为：`pa`、`pa-help`、`codebase-design`、`diagnosing-bugs`、`proof-oriented-development`、`code-review`、`arena`、`figure-it-out`、`show-me-your-work`、`pa-interrogate`、`pa-swarm`、`how`、`teach`、`blast-radius`、`in-your-own-words`、`reframe`、`sharpen`、`ketchup`、`ketchup-video`、`bro`、`technical-writing`、`typescript-best-practices`、`verify-harness`、`formal-verify`、`pa-handoff`、`recall`、`reflect`、`correct`、`no-prose`、`automate-me`、`grilling`、`triage`、`improve-codebase-architecture`、`knowledge-navigation`、`setup-power-agent`；其余 8 个（`why`、`domain-modeling`、`dev-docs`、`research`、`prototype`、`pr`、`wizard`、`writing-for-agents`）允许模型自动调用（用户亦可手动调用）。手动入口同时声明 `disable-model-invocation: true` 与 Codex `agents/openai.yaml` 的 `policy.allow_implicit_invocation: false`。
 
-9 个内置模块（4 核心内核：`codebase-design`、`diagnosing-bugs`、`proof-oriented-development`、`code-review`；5 个带 `pa-` 前缀防撞重武器：`pa-arena`、`pa-interrogate`、`pa-swarm`、`pa-figure-it-out`、`pa-show-me-your-work`）的正文及附带 `references/`、`scripts/` 以 `skills/pa/modules/<name>/MODULE.md` 为唯一真源同步到各自独立目录，因此无论经由 `/pa` 模式还是直接手敲独立命令，都不依赖跨 Skill 目录读取，也不触碰 Claude Code `Skill` 工具对 `disable-model-invocation` 的拦截。`pa-handoff` 同样带 `pa-` 前缀以避开部分宿主内置的 `handoff` 命令。
+9 个内置模块（4 核心内核：`codebase-design`、`diagnosing-bugs`、`proof-oriented-development`、`code-review`；5 重武器：`arena`、`figure-it-out`、`show-me-your-work`、`pa-interrogate`、`pa-swarm`）的正文及附带 `references/`、`scripts/` 以 `skills/pa/modules/<name>/MODULE.md` 为唯一真源同步到各自独立目录，因此无论经由 `/pa` 模式还是直接手敲独立命令，都不依赖跨 Skill 目录读取，也不触碰 Claude Code `Skill` 工具对 `disable-model-invocation` 的拦截。`pa-swarm`、`pa-interrogate`、`pa-handoff` 保留 `pa-` 前缀以避开部分宿主内置命令（如 `/swarm`、`/handoff`）。
+
+### 插件安装后的个人 / 项目 Mode 定制
+
+插件安装目录随宿主和版本变化（且升级会被覆盖），**不要修改插件缓存目录**。定制 `/pa` 的风格、边界或局部 Playbook/原则时，直接放入固定覆盖路径（不存在时零开销跳过）：
+
+- **用户级（跨项目）**：`~/.agents/power-agent/mode.md`（同目录按需放 `playbooks/`、`principles/`）
+- **项目级（优先于用户级）**：`<repo>/.agents/power-agent/mode.md`（不得静默削弱不可逆操作停手红线）
+
+如需新建独立 `/<name>-mode` Skill，建议放在 `~/.agents/skills/<name>-mode/SKILL.md`（仅认自家目录的宿主用软链接入）或项目 `.agents/skills/<name>-mode/SKILL.md`，保持自包含且不硬写插件缓存路径。
+
+### 各宿主本地会话 Transcript 路径速查（供 `recall` / `automate-me` / `worktree-audit.sh -t`）
+
+检索会话记录时**仅限当前工作区对应子目录，严禁跨项目目录扫描无关仓库的私密聊天**：
+
+- **Claude Code**：`~/.claude/projects/<workspace-slug>/*.jsonl`
+- **Cursor**：`~/.cursor/projects/<workspace-slug>/agent-transcripts/`
+- **Codex / pi / OMP**：以宿主当前会话配置目录中对应工作区的 session 日志为准（若沙箱或宿主未暴露路径，如实跳过并注明）
+- **Antigravity**：`~/.gemini/antigravity/brain/<conversation-id>/.system_generated/logs/transcript.jsonl`（单会话粒度的本地日志）
 
 ## GPT 条件护栏矩阵（优先支持前 5 类宿主）
 

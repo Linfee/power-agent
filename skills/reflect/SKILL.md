@@ -31,5 +31,5 @@ disable-model-invocation: true
 
 按三段输出：**Accepted（问题 / 建议改法 / 目标 Skill）**、**Rejected（舍弃原因）**、**Backlog（待机械化项）**，先等用户确认再动手改文件。
 
-- 绝不直接修改插件缓存目录（如 `plugins/cache/`）；修改前先确认目标可写路径（仓库源码目录、项目级 `.claude/skills/`、`.agents/skills/` 或用户级 skills 目录）。
+- 绝不直接修改插件缓存目录（如 `plugins/cache/`）；修改前先确认目标可写路径：定制 `/pa` 个人/项目规则优先写入 `~/.agents/power-agent/mode.md` 或 `<repo>/.agents/power-agent/mode.md`（Overlay 覆盖层）；维护独立 Skill 时写入仓库源码目录、项目级 `.agents/skills/` / `.claude/skills/` 或用户级 skills 目录。
 - 改写 Skill 时遵循 `writing-for-agents`；未经要求不自动建 PR 或推送。

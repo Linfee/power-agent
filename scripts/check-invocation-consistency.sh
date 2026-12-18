@@ -163,9 +163,21 @@ for f in skills/*/SKILL.md; do
   fi
 done
 
-# 正文中的具名入口表示依赖；忽略 frontmatter、围栏示例和普通支持资料。
-for f in skills/*/SKILL.md; do
-  name="$(basename "$(dirname "$f")")"
+# 正文中的具名入口表示依赖；忽略 frontmatter、围栏示例与人类向导目录 catalog.md。
+check_files=()
+for f in skills/*/SKILL.md skills/pa/playbooks/*.md skills/pa/principles/*.md skills/pa/modules/*/MODULE.md skills/*/references/*.md; do
+  [[ -f "$f" ]] || continue
+  [[ "$f" == "skills/pa-help/references/catalog.md" ]] && continue
+  check_files+=("$f")
+done
+
+for f in "${check_files[@]}"; do
+  rel="${f#skills/}"
+  owner="${rel%%/*}"
+  mod_owner=""
+  if [[ "$f" == skills/pa/modules/*/MODULE.md ]]; then
+    mod_owner="$(basename "$(dirname "$f")")"
+  fi
   body="$(awk '
     NR == 1 && /^---$/ { header = 1; next }
     header { if ($0 == "---") header = 0; next }
@@ -173,14 +185,26 @@ for f in skills/*/SKILL.md; do
     !fenced { print }
   ' "$f")"
   while IFS= read -r target; do
-    [[ -n "$target" && "$target" != "$name" ]] || continue
+    [[ -n "$target" && "$target" != "$owner" && "$target" != "$mod_owner" ]] || continue
     printf -v dependency_pattern '(`%s`|"%s"|\\]\\(\\.\\./%s/SKILL\\.md([#)]|$))' "$target" "$target" "$target"
     if grep -Eq "$dependency_pattern" <<<"$body"; then
-      echo "DRIFT: $name 的具名依赖 $target 是手动 Skill，不能自动调用。" >&2
+      echo "DRIFT: $f 的具名依赖 $target 是手动 Skill，不能自动调用。" >&2
       failed=1
     fi
   done <<<"$manual_skills"
 done
+
+if [[ -f "skills/pa-help/references/catalog.md" ]]; then
+  catalog_text="$(cat skills/pa-help/references/catalog.md)"
+  for f in skills/*/SKILL.md; do
+    name="$(basename "$(dirname "$f")")"
+    printf -v catalog_pattern '(/%s|`%s`)' "$name" "$name"
+    if ! grep -Eq "$catalog_pattern" <<<"$catalog_text"; then
+      echo "DRIFT: skills/pa-help/references/catalog.md 未列出 Skill $name。" >&2
+      failed=1
+    fi
+  done
+fi
 
 while IFS= read -r indexed_name; do
   [[ -n "$indexed_name" ]] || continue

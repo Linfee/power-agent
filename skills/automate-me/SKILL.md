@@ -1,19 +1,28 @@
 ---
 name: automate-me
-description: 挖掘你近 2–4 周的真实会话记录与工作偏好，交叉验证高频习惯后增量更新或创建个人 Mode Skill。
+description: 挖掘你近 2–4 周的真实会话记录与工作偏好，交叉验证高频习惯后增量更新或创建个人 Mode 覆盖层或独立 Mode Skill。
 disable-model-invocation: true
 ---
 
-# Automate Me（从真实历史会话提炼并演化个人 Mode Skill）
+# Automate Me（从真实历史会话提炼并演化个人 Mode）
 
-把你反复展现出的工作习惯、回复风格、验收口径与流程偏好沉淀为 Agent 真正会遵守的个人 Mode Skill（可增量反哺更新本仓库的主 Mode，或为个人新建 `<handle>-mode` Skill）。
+把你反复展现出的工作习惯、回复风格、验收口径与流程偏好沉淀为 Agent 真正会遵守的规则。默认优先写入主模式的 **Overlay 覆盖层**（插件任意目录安装、升级均零断链）；若用户明确要新建独立命令，则生成自包含的 `<handle>-mode` Skill。
 
 ## 执行步骤
 
-### 0. 先查是否已有现成 Mode Skill
-在当前工作区或用户级 skills 目录查找已有的主 Mode / `*-mode/SKILL.md`：
-- 若已存在，默认走**增量更新模式**：只挖掘上次修改该文件之后的会话记录（如查 `git log -1 --format=%cI <path>`），只问变化与缺口，保留未被推翻的章节，仅用新证据修订或增补。
-- 若从零新建，先确认目标存放路径与标识。
+### 0. 先定存放形态并查既有文件
+
+优先检查以下固定位置是否已有个人配置：
+
+1. **`/pa` 个人/项目覆盖层（默认首选，与插件安装路径彻底解耦）**：
+   - 跨项目个人偏好：`~/.agents/power-agent/mode.md`（同目录按需挂 `playbooks/`、`principles/`）
+   - 当前项目定制：`<repo>/.agents/power-agent/mode.md`
+2. **独立新 Mode Skill（仅当用户明确要单独 `/<name>-mode` 入口时）**：
+   - 个人级：`~/.agents/skills/<name>-mode/SKILL.md`（多宿主共用真源；仅认自家目录的宿主按需软链到 `~/.claude/skills/`、`~/.cursor/skills/`、`~/.gemini/config/skills/`）
+   - 项目级：沿用仓库既有 skills 目录，无约定时用 `.agents/skills/<name>-mode/SKILL.md`
+
+- 若目标文件已存在，默认走**增量更新模式**：只挖掘上次修改该文件之后的会话记录（可查 `git log -1 --format=%cI <path>` 或文件 mtime），只问变化与缺口，保留未被推翻的章节，仅用新证据修订或增补。
+- 若从零新建，先确认放用户级还是项目级、走 Overlay 还是独立 Mode Skill。
 
 ### 1. 多时间切片并行挖掘历史会话
 定位**当前工作区**的本地会话记录目录（**严禁跨目录扫描无关项目的私有聊天记录**；若当前宿主无权读取历史会话文件，直接跳过挖掘并进入第 2 步直问）。
@@ -34,10 +43,10 @@ disable-model-invocation: true
 ### 3. 聚类、起草与狠心精简
 将高置信信号按「回复 / 自主边界 / 探索 / 子代理 / 代码纪律 / 验收 / 流程」聚类，**只保留用户真正偏离默认行为的具体规则**（删掉「沟通清晰」这类空话，留「短段、对比给表、只并列时用列表」这种可执行动作）。
 
-按 `writing-for-agents` 编写或更新目标 Skill：
-- 引用其他 Skill 用路径指针，不把正文粘贴进来重复维护；
-- 默认设 `disable-model-invocation: true`（仅当用户明确要每轮常驻才例外）；
+按 `writing-for-agents` 编写或更新目标文件（遵循 [去 AI 味清单](../pa/references/unslop.md)）：
+- **严禁硬写指向插件安装/缓存目录的相对或绝对路径**：写 Overlay 时只需声明覆写项及同目录下的相对指针（如 `playbooks/*.md`）；写独立 Mode Skill 时保持自包含，协同已安装能力只按逻辑名称表达，不把其他 Skill 正文粘贴进来重复维护；
+- 独立 Mode Skill 的 `description` 用 handle / `/<name>-mode` 触发（不抢「写代码」「审 PR」等泛化词），默认设 `disable-model-invocation: true`（仅当用户明确要每轮常驻才例外）；指令正文用通用称谓「用户 / the human」而非作者真名；某类没有特殊习惯就整节省略，不强凑对称；
 - 展示草稿请用户按直觉校准（「读起来像不像你、漏了什么、哪条啰嗦」），多轮迭代、宁短勿长。
 
 ### 4. 安全落盘
-遵循仓库既有修改与分支规范落盘（不直接修改插件缓存目录，不未经授权直接推主分支）。若用户只想要单一窄任务 Skill（如「怎么写 commit message」），直接用 `writing-for-agents` 单独写普通 Skill，不走本流程。
+遵循仓库既有修改与分支规范落盘（**绝不直接修改插件缓存目录**，不未经授权直接推主分支）。若用户只想要单一窄任务 Skill（如「怎么写 commit message」），直接用 `writing-for-agents` 单独写普通 Skill，不走本流程。

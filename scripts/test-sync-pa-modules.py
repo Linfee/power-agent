@@ -23,13 +23,13 @@ def run_sync(target: Path, check: bool = False) -> subprocess.CompletedProcess[s
 def main() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        arena_mod = root / "skills" / "pa" / "modules" / "pa-arena"
-        log_mod = root / "skills" / "pa" / "modules" / "pa-show-me-your-work"
+        arena_mod = root / "skills" / "pa" / "modules" / "arena"
+        log_mod = root / "skills" / "pa" / "modules" / "show-me-your-work"
         (arena_mod / "references").mkdir(parents=True)
         (log_mod / "scripts").mkdir(parents=True)
         (log_mod / "references").mkdir(parents=True)
-        (root / "skills" / "pa-arena").mkdir(parents=True)
-        (root / "skills" / "pa-show-me-your-work").mkdir(parents=True)
+        (root / "skills" / "arena").mkdir(parents=True)
+        (root / "skills" / "show-me-your-work").mkdir(parents=True)
 
         (arena_mod / "MODULE.md").write_text("# Arena\n\nBody v1.\n", encoding="utf-8")
         (arena_mod / "references" / "rubric.md").write_text("# Rubric\n", encoding="utf-8")
@@ -39,12 +39,12 @@ def main() -> int:
         log_sh.chmod(0o755)
         (log_mod / "references" / "decision-log-template.tsv").write_text("ts\tphase\n", encoding="utf-8")
 
-        (root / "skills" / "pa-arena" / "SKILL.md").write_text(
-            "---\nname: pa-arena\ndescription: test\ndisable-model-invocation: true\n---\n\nold\n",
+        (root / "skills" / "arena" / "SKILL.md").write_text(
+            "---\nname: arena\ndescription: test\ndisable-model-invocation: true\n---\n\nold\n",
             encoding="utf-8",
         )
-        (root / "skills" / "pa-show-me-your-work" / "SKILL.md").write_text(
-            "---\nname: pa-show-me-your-work\ndescription: test\ndisable-model-invocation: true\n---\n\nold\n",
+        (root / "skills" / "show-me-your-work" / "SKILL.md").write_text(
+            "---\nname: show-me-your-work\ndescription: test\ndisable-model-invocation: true\n---\n\nold\n",
             encoding="utf-8",
         )
 
@@ -57,12 +57,12 @@ def main() -> int:
         assert res.returncode == 0, res.stderr
         res = run_sync(root, check=True)
         assert res.returncode == 0, res.stderr
-        synced_sh = root / "skills" / "pa-show-me-your-work" / "scripts" / "log.sh"
+        synced_sh = root / "skills" / "show-me-your-work" / "scripts" / "log.sh"
         assert synced_sh.is_file() and bool(synced_sh.stat().st_mode & stat.S_IXUSR), "log.sh should be executable"
-        assert (root / "skills" / "pa-arena" / "references" / "rubric.md").is_file()
+        assert (root / "skills" / "arena" / "references" / "rubric.md").is_file()
 
         # 手动改脏独立 Skill 正文后 --check 必须报漂移
-        arena_skill = root / "skills" / "pa-arena" / "SKILL.md"
+        arena_skill = root / "skills" / "arena" / "SKILL.md"
         arena_skill.write_text(arena_skill.read_text(encoding="utf-8") + "extra\n", encoding="utf-8")
         res = run_sync(root, check=True)
         assert res.returncode != 0, "expected drift after manual body edit"
@@ -75,7 +75,7 @@ def main() -> int:
 
         # 目标目录存在多余孤儿同步文件时 --check 必须报错，同步后自动清理
         run_sync(root, check=False)
-        orphan = root / "skills" / "pa-arena" / "references" / "stale.md"
+        orphan = root / "skills" / "arena" / "references" / "stale.md"
         orphan.write_text("stale\n", encoding="utf-8")
         res = run_sync(root, check=True)
         assert res.returncode != 0, "expected drift on orphan synced file"

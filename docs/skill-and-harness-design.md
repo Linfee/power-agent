@@ -21,7 +21,7 @@ scope:
 
 ## 整包组合、单真源与渐进披露
 
-42 个 Skill 整包分发（8 自动 / 34 手动，见 [架构](architecture.md#整包组合与单真源同步)）。自动能力按需具名组合并保持单一真源；内部 24 条精简 Principles、21 条 Playbooks 与 `worker.md` 留在 `skills/pa/` 作为支持文件，不拆成几十个微型 Skill；4 个核心工程内核与 5 个带 `pa-` 前缀重武器以 `skills/pa/modules/<name>/MODULE.md`（及附带 `references/`、`scripts/`）为唯一真源，经 `scripts/sync-pa-modules.py` 同步到独立手动入口；`verify-harness`、`formal-verify` 与 `pa-help` 采用薄入口 + `references/` 按需披露。
+43 个 Skill 整包分发（8 自动 / 35 手动，见 [架构](architecture.md#整包组合与单真源同步)）。自动能力按需具名组合并保持单一真源；内部 24 条精简 Principles、21 条 Playbooks 与 `worker.md` 留在 `skills/pa/` 作为支持文件，不拆成几十个微型 Skill；4 个核心工程内核与 5 个重武器（`arena`、`figure-it-out`、`show-me-your-work`、`pa-interrogate`、`pa-swarm`）以 `skills/pa/modules/<name>/MODULE.md`（及附带 `references/`、`scripts/`）为唯一真源，经 `scripts/sync-pa-modules.py` 同步到独立手动入口；`verify-harness`、`formal-verify` 与 `pa-help` 采用薄入口 + `references/` 按需披露。
 
 主文只放进入任务必需的判断与核心流程；长参考、原则正文、反例集和细则下沉到有清晰触发条件的子目录，确定性动作交给 `scripts/`。Description 只负责高区分度触发，不塞流程、不抢相邻自动入口的词。
 

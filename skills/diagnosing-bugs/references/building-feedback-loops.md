@@ -52,7 +52,7 @@ CLI 场景可固定 fixture、比较 stdout 与独立的已知结果，并同时
 
 最小化用于缩小假设空间。按诊断价值缩减输入、调用者、配置、数据或步骤，用同一 loop 检查是否仍保留故障机制。逐项移除、二分缩减或有依据的分组都可采用；达到足以定位和验证的规模后即可停止，不以“每个元素都不可再删”为完成门槛。
 
-记录 minimal 保留和省略了什么，并映射到 original。original 的故障条件与用户结果是验收锚点，复跑与替代证据按主 Skill「修复与原场景」判断；minimal 是否重跑取决于它能增加的机制、边界或回归证据。
+记录 minimal 保留和省略了什么，并映射到 original。original 的故障条件与用户结果是验收锚点，复跑与替代证据按主模块「修复与回归证明」判断；minimal 是否重跑取决于它能增加的机制、边界或回归证据。
 
 ## 竞争解释与探针
 
@@ -72,7 +72,7 @@ CLI 场景可固定 fixture、比较 stdout 与独立的已知结果，并同时
 
 Flaky 的目标是获得可比较的复现率，而非一次干净失败。记录失败频率、样本条件和受控变量；stress、并行或 sleep 只能作为探针，并需说明它们如何改变系统。单次绿色不能证明根因或修复。
 
-性能问题先定义同 workload、环境、指标和测量边界的 baseline。profile、query plan 或 bisect 用于区分原因；功能正确不能替代性能证据。详细约束见 `performance-and-flakiness.md`。
+性能问题先定义同 workload、环境、指标和测量边界的 baseline。profile、query plan 或 bisect 用于区分原因；功能正确不能替代性能证据。详细约束见 [performance-and-flakiness.md](performance-and-flakiness.md)。
 
 ## 临时 instrumentation
 

@@ -26,7 +26,7 @@
 
 ## 3. 初始化功能地图（`features/`）
 
-创建 `features/README.md` 索引与首批 3–5 个核心用户功能文件（从路由、命令、菜单或文档提炼）。每个文件严格使用四节：`Sub-features`、`How to get to it (user POV)`、`Driving it with <harness>`、`Gotchas`。若种子数据缺少必要前置条件，行程必须如实失败并记入 `Gotchas`，绝不降低行程标准凑通过。
+创建 `features/README.md` 索引与首批 3–5 个核心用户功能文件（从路由、命令、菜单或文档提炼，结构示例见 [feature-map-example.md](feature-map-example.md)）。每个文件严格使用四节：`Sub-features`、`How to get to it (user POV)`、`Driving it with <harness>`、`Gotchas`。若种子数据缺少必要前置条件，行程必须如实失败并记入 `Gotchas`，绝不降低行程标准凑通过。
 
 ## 4. 交付前必须端到端实跑一次
 

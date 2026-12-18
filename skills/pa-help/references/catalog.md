@@ -1,14 +1,17 @@
 # Power-Agent 能力路由速查
 
-面向人类的选型地图（共 42 个 Skill：8 自动 + 34 手动）。调用格式随宿主略有差异：Claude Code / Cursor / Antigravity 用 `/name`，pi / OMP 用 `/skill:name`，Codex 用 `$name`；自动 Skill 直接自然语言描述目标即可触发，也可手动点名。
+面向人类的选型地图（共 43 个 Skill：8 自动 + 35 手动）。调用格式随宿主略有差异：Claude Code / Cursor / Antigravity 用 `/name`，pi / OMP 用 `/skill:name`，Codex 用 `$name`；自动 Skill 直接自然语言描述目标即可触发，也可手动点名。
 
 ## 1. 统一主入口与日常直达
 
 | 场景 | 推荐入口 | 说明 |
 |---|---|---|
-| 功能开发、修 bug、重构、性能优化、多阶段规划、长程推进 | `/pa`（主工程模式） | 统一入口：路由 21 条 Playbook、按需加载 24 条 Principles、内置 9 个单真源模块，Playbook × Tier 0/1/2 风险正交 |
-| 只查动机、做调研、画原型、写文档或 PR | 直接自然语言描述（8 个自动 Skill） | `why` / `domain-modeling` / `dev-docs` / `research` / `prototype` / `pr` / `wizard` / `writing-for-agents` 按需自动触发 |
-| 不进入完整模式，只想单点调用设计/排障/测试/审查 | `/codebase-design`、`/diagnosing-bugs`、`/proof-oriented-development`、`/code-review` | 与 `/pa` 内置模块同源同步的独立手动快捷入口 |
+| 不确定该选哪个 Skill 或 Playbook | `/pa-help`（手动，`skills/pa-help/SKILL.md`） | 本路由向导：按情境挑选唯一首选并给出现成 prompt，只帮选不抢跑 |
+| 功能开发、修 bug、重构、性能优化、多阶段规划、长程推进 | `/pa`（主工程模式，`skills/pa/SKILL.md`） | 统一入口：路由 21 条 Playbook、按需加载 24 条 Principles、内置 9 个单真源模块，Playbook × Tier 0/1/2 风险正交 |
+| 只查动机、做调研、画原型、写文档或 PR | 直接自然语言描述（8 个自动 Skill，`skills/<name>/SKILL.md`） | `why` / `domain-modeling` / `dev-docs` / `research` / `prototype` / `pr` / `wizard` / `writing-for-agents` 按需自动触发 |
+| 不进入完整模式，只想单点调用设计/排障/测试/审查 | `/codebase-design`、`/diagnosing-bugs`、`/proof-oriented-development`、`/code-review` | 与 `/pa` 内置模块（`skills/pa/modules/<name>/MODULE.md`）同源同步的独立手动快捷入口（`skills/<name>/SKILL.md`） |
+
+> 路径规则：所有顶层 Skill 位于插件内 `skills/<name>/SKILL.md`；下方 `/pa` 内置 Playbook 位于 `skills/pa/playbooks/<name>.md`，原则卡位于 `skills/pa/principles/<name>.md`。
 
 ## 2. 按具体情境挑选专项入口
 
@@ -36,16 +39,17 @@
 - **「TypeScript 强类型建模与去 `as` 审查」** → `/typescript-best-practices`（手动）
 - **「离线全仓架构摩擦审计与对比报告」** → `/improve-codebase-architecture`（手动）
 
-### 5 个重型多代理协作武器（统一带 `pa-` 前缀防冲突，与 `/pa` 单真源同步）
-- **「高返工设计/实现，并行跑多候选竞争并手工嫁接最优」** → `/pa-arena`（手动）
+### 5 个重型多代理协作武器（与 `/pa` 单真源同步）
+- **「高返工设计/实现，并行跑多候选竞争并手工嫁接最优」** → `/arena`（手动）
 - **「对抗式运行态审查：只留实跑命令证明破坏意图的真 bug」** → `/pa-interrogate`（手动）
-- **「N 路并行扇出调查、批量核验或同题竞速」** → `/pa-swarm`（手动）
-- **「跨模块大迁移无现成套路，先设计可审计实验工作流再逐单元推进」** → `/pa-figure-it-out`（手动）
-- **「长程或无人值守任务记 append-only TSV 决策账本并自审复核」** → `/pa-show-me-your-work`（手动）
+- **「N 路并行扇出调查、批量核验或同题竞速」** → `/pa-swarm`（手动，带 `pa-` 前缀避撞内置 `/swarm`）
+- **「跨模块大迁移无现成套路，先设计可审计实验工作流再逐单元推进」** → `/figure-it-out`（手动）
+- **「长程或无人值守任务记 append-only TSV 决策账本并自审复核」** → `/show-me-your-work`（手动）
 
 ### PR、交接、找回与汇报
 - **「写 40 行内精炼 PR 简报或按授权创建 PR」** → `pr`（自动）
 - **「离开一阵子回来，用大白话告诉我变了啥 + 列出所有等我拍板的事」** → `/ketchup`（手动）
+- **「把近期变化和截图做成带字幕的横屏无声短视频汇报，下面列待拍板项」** → `/ketchup-video`（手动）
 - **「刚才那段太抽象，说人话重讲一遍」** → `/bro`（手动）
 - **「出门换会话前把脑内决定打包交接」** → `/pa-handoff`（手动）
 - **「隔几天回来忘了干到哪，从近 7 天记录 + Git/PR 重建现场胶囊」** → `/recall`（手动）
@@ -58,7 +62,7 @@
 - **「复盘刚才那次会话，沉淀持久经验并更新 Skill」** → `/reflect`（手动）
 - **「Agent 在这仓库老犯同一类错，升级到架构/类型/lint/测试彻底封死」** → `/correct`（手动）
 - **「审计并清理臃肿 Agent 文档，机械化删文 + 盲测消融」** → `/no-prose`（手动）
-- **「从近 2–4 周历史对话挖掘个人习惯反哺更新 Mode」** → `/automate-me`（手动）
+- **「从近 2–4 周历史对话挖掘个人习惯，写入 `~/.agents/power-agent/mode.md` 覆盖层或建独立 Mode」** → `/automate-me`（手动）
 - **「写长期开发文档 / 技术文档规范 / 改写 Agent Skill」** → `dev-docs`（自动）、`/technical-writing`（手动）、`writing-for-agents`（自动）
 - **「初始化仓库最小 Agent 入口与 tracker / 优化知识导航」** → `/setup-power-agent`、`/knowledge-navigation`（手动）
 

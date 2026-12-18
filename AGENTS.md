@@ -4,10 +4,10 @@ Power-Agent V2 以 `pstack` 的「主 Mode + Playbooks + 渐进 Principles + 显
 
 ## 核心原则
 
-- **统一主 Mode + 单点快捷 + 非重叠自动入口**：功能开发、排障、重构、性能冲刺、多阶段规划与长程收敛统一由主 Mode `pa` 承接（不确定选哪个入口先问 `pa-help`）；`codebase-design`、`diagnosing-bugs`、`proof-oriented-development`、`code-review` 与 5 个 `pa-` 重武器内置于 `skills/pa/modules/`，同时同步为独立手动快捷入口；其余 8 个无重叠工具（`why`、`domain-modeling`、`dev-docs`、`research`、`prototype`、`pr`、`wizard`、`writing-for-agents`）保持自动触发。
-- **Playbook × 风险正交，核心—外围分层**：Playbook 管推进路径，核心—外围位置与 Tier 0/1/2 风险管验证与审查投入。外围小改动用 Tier 1 轻量核对；核心层、公共契约、安全或并发变更用 Tier 2 双独立审查 + review–fix 循环，并按需叠加 `pa-arena` / `pa-interrogate`。
+- **统一主 Mode + 单点快捷 + 非重叠自动入口**：功能开发、排障、重构、性能冲刺、多阶段规划与长程收敛统一由主 Mode `pa` 承接（不确定选哪个入口先问 `pa-help`）；`codebase-design`、`diagnosing-bugs`、`proof-oriented-development`、`code-review` 与 5 个重武器内置于 `skills/pa/modules/`，同时同步为独立手动快捷入口；其余 8 个无重叠工具（`why`、`domain-modeling`、`dev-docs`、`research`、`prototype`、`pr`、`wizard`、`writing-for-agents`）保持自动触发。
+- **Playbook × 风险正交，核心—外围分层**：Playbook 管推进路径，核心—外围位置与 Tier 0/1/2 风险管验证与审查投入。外围小改动用 Tier 1 轻量核对；核心层、公共契约、安全或并发变更用 Tier 2 双独立审查 + review–fix 循环，并按需叠加 `arena` / `pa-interrogate`。
 - **可逆工作自主推进，不可逆操作始终停手**：进入明确实施任务或 `pa` 模式后，可逆工程动作自主推进并交付可核验结果（不以「要不要做 X」打断人），交付流程直接开 ready PR，`autopilot-full` / `shipping` 经独立 Swarm 实证且守住用户门禁后合入；强推共享分支、生产部署、不可逆删数据、真实密钥/权限变更、以及越界公开外部写操作始终停手确认；纯讨论/调查/计划不擅自改代码。
-- **整包组合，9 模块目录单真源同步与防冲突前缀**：42 个 Skill 整包分发（8 自动 / 34 手动）。内部 24 条精简 Principles、21 条 Playbooks 与 `worker.md` 收在 `skills/pa/` 内作为普通支持文件；4 个核心工程模块与 5 个带 `pa-` 前缀重武器以 `skills/pa/modules/<name>/MODULE.md`（及附带 `references/`、`scripts/`）为唯一真源，由 `scripts/sync-pa-modules.py` 同步到对应独立手动 Skill；`pa-handoff` 同样带前缀避撞内置 `handoff`。
+- **整包组合，9 模块目录单真源同步与防冲突前缀**：43 个 Skill 整包分发（8 自动 / 35 手动）。内部 24 条精简 Principles、21 条 Playbooks 与 `worker.md` 收在 `skills/pa/` 内作为普通支持文件；4 个核心工程模块与 5 个重武器（`arena`、`figure-it-out`、`show-me-your-work`、`pa-interrogate`、`pa-swarm`）以 `skills/pa/modules/<name>/MODULE.md`（及附带 `references/`、`scripts/`）为唯一真源，由 `scripts/sync-pa-modules.py` 同步到对应独立手动 Skill；易与宿主内置命令撞名的 `pa-swarm`、`pa-handoff` 等保留 `pa-` 前缀。
 - **机械化胜过提示，教训编码进结构**：由 `reflect`（会话沉淀）、`correct`（架构→类型→lint→行为测试→文档反证消错）与 `no-prose`（文档机械化与盲测裁剪）形成演化闭环；新增检查须先在真实历史错例上变红，一旦结构封死错误立刻删除对应文字规则。
 - **状态与知识分开**：持久任务状态以项目选定 tracker 为真源，仓库保存长期成立的系统知识与决定（本仓采用 [OKF v0.3 轻量参考](skills/dev-docs/references/okf-bundle.md)，普通项目不强制）。
 
@@ -48,11 +48,11 @@ Power-Agent V2 以 `pstack` 的「主 Mode + Playbooks + 渐进 Principles + 显
 |`diagnosing-bugs`|手动调用；单真源快捷入口：先建紧的、会变红的反馈环，用区分性证据、前提证伪与猜想回滚定位根因|
 |`proof-oriented-development`|手动调用；单真源快捷入口：编写行为测试、选择测试边界与替身、用 Red/Green 纵向切片验证或排查假绿|
 |`code-review`|手动调用；单真源快捷入口：按需求符合性及安全、性能、可靠性、复杂度等维度审查变更（附 `review-package` CLI）|
-|`pa-arena`|手动调用；并行派多候选解竞争高风险任务，经独立评审选基底、手工嫁接并实测验证|
+|`arena`|手动调用；并行派多候选解竞争高风险任务，经独立评审选基底、手工嫁接并实测验证|
 |`pa-interrogate`|手动调用；运行态对抗审查：只保留真实运行命令证明破坏意图的缺陷|
 |`pa-swarm`|手动调用；并行扇出切片调查、批量核验或同题竞速，严格按证据汇总|
-|`pa-figure-it-out`|手动调用；无现成流程时先为复杂跨模块工作设计可审计实验工作流再逐单元推进|
-|`pa-show-me-your-work`|手动调用；为长程或无人值守任务维护 append-only TSV 决策日志并做核验与复核|
+|`figure-it-out`|手动调用；无现成流程时先为复杂跨模块工作设计可审计实验工作流再逐单元推进|
+|`show-me-your-work`|手动调用；为长程或无人值守任务维护 append-only TSV 决策日志并做核验与复核|
 |`how`|手动调用；派只读 subagent 探索陌生子系统并回收架构心智模型，不污染主上下文|
 |`teach`|手动调用；整合架构探索与历史动机，用平实定义和渐进组装图按节奏讲透子系统|
 |`blast-radius`|手动调用；排查 diff 之外的隐蔽破坏面，并用实跑脚本证明核心安全前提|
@@ -60,6 +60,7 @@ Power-Agent V2 以 `pstack` 的「主 Mode + Playbooks + 渐进 Principles + 显
 |`reframe`|手动调用；补齐行业专家术语、借用邻近领域解法并指出类比边界，重写需求描述|
 |`sharpen`|手动调用；从顶级专家视角挖深一手材料、方法工具与外部验真标准，重写 prompt|
 |`ketchup`|手动调用；大白话与视觉图速报自上次消息后的变化，并列出所有待人类拍板的事项|
+|`ketchup-video`|手动调用；用带底部字幕的无声幻灯片短视频汇报近期变化，下方列出待人类拍板的事项|
 |`bro`|手动调用；快捷宏：把上一条回复去行话，用直白简短的人话重新说一遍|
 |`technical-writing`|手动调用；Diátaxis 四分法、Google 风格与 STE 无歧义分层技术写作标准|
 |`typescript-best-practices`|手动调用；TypeScript 强类型实战清单（判别联合、品牌类型、构造式建模与 Schema 派生）|

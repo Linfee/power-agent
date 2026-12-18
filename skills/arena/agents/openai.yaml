@@ -1,5 +1,5 @@
 interface:
-  display_name: "PA Arena"
+  display_name: "Arena"
   short_description: "Run parallel candidate solutions, cross-judge, pick a base, and graft improvements"
 
 policy:

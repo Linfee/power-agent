@@ -48,6 +48,9 @@ class Issue:
 CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`)(.*?)\1(?!`)")
 DEFINITION = re.compile(r"^ {0,3}\[([^\]]+)\]:\s*(.+)$")
 SCRIPT = re.compile(r"(?<![\w/.-])((?:\./|\.\./)*scripts/[^\s`'\"<>|]+)")
+UNEXPORTED_SCRIPT_VAR = re.compile(
+    r"\$\{?(?:SKILL_DIR|REVIEW_SKILL_DIR|IMPLEMENT_SKILL_DIR)\}?(?:/scripts/[^\s`'\"<>|]*)"
+)
 HISTORICAL_DIRS = {"completed", "archived", "archive"}
 
 
@@ -247,14 +250,15 @@ def inside(path: Path, repo: Path, source: Path | None = None) -> Path:
 
 
 def skill_root(source: Path, repo: Path) -> Path | None:
-    """Find the owning Skill without inspecting files outside the repository."""
+    """Find the owning module (MODULE.md) or Skill (SKILL.md) within the repository."""
     for parent in source.parents:
         if not parent.is_relative_to(repo):
             break
-        marker = parent / "SKILL.md"
-        if marker.exists():
-            inside(marker, repo, source)
-            return parent
+        for marker_name in ("MODULE.md", "SKILL.md"):
+            marker = parent / marker_name
+            if marker.exists():
+                inside(marker, repo, source)
+                return parent
     return None
 
 
@@ -362,10 +366,18 @@ def main(argv: list[str] | None = None) -> int:
     count = 0
     for source in files:
         try:
-            refs = references(
-                inside(source, repo, source).read_text(encoding="utf-8"),
-                skill_root(source, repo) is not None,
-            )
+            text = inside(source, repo, source).read_text(encoding="utf-8")
+            in_skill = skill_root(source, repo) is not None
+            if in_skill:
+                for number, line in enumerate(text.splitlines(), 1):
+                    for match in UNEXPORTED_SCRIPT_VAR.finditer(line):
+                        issues.append(Issue(
+                            source,
+                            number,
+                            match[0],
+                            "unexported/ambiguous skill path env var in script command; resolve relative to the current MODULE.md or SKILL.md directory",
+                        ))
+            refs = references(text, in_skill)
             for ref in refs:
                 count += 1
                 issue = check_reference(source, ref, repo, cache)

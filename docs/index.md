@@ -15,7 +15,7 @@ timestamp: 2026-12-17
 
 ## 当前架构与开发
 
-- [系统架构](architecture.md)：42 项能力边界、主 Mode（24 原则 / 21 Playbook / 9 个单真源同步模块）与 GPT 条件护栏。
+- [系统架构](architecture.md)：43 项能力边界、主 Mode（24 原则 / 21 Playbook / 9 个单真源同步模块）与 GPT 条件护栏。
 - [工作方式](workflow.md)：统一主 Mode `pa`、9 个单点快捷入口、8 个自动工具、Playbook × 风险正交与自主边界。
 - [开发指南](development.md)：安装路径、单真源同步、元数据、脚本与验证入口。
 - [宿主兼容性](agent-compatibility.md)：七种宿主的整包安装、GPT 条件护栏支持和验证边界。

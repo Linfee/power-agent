@@ -4,7 +4,7 @@ Power-Agent retains its declared MIT license. This file preserves the notices fo
 
 ## pstack
 
-Source: https://github.com/cursor/plugins/tree/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack (v0.15.51). Power-Agent V2 adapts `pstack`'s Mode + 21 Playbooks + 24 progressive Principles + Worker contract architecture, empirical and writing/reflection skills (`pa-arena`, `pa-interrogate`, `pa-swarm`, `pa-figure-it-out`, `pa-show-me-your-work`, `pa-help`, `why`, `how`, `teach`, `blast-radius`, `verify-harness`, `formal-verify`, `in-your-own-words`, `reframe`, `sharpen`, `ketchup`, `bro`, `technical-writing`, `typescript-best-practices`, `recall`, `reflect`, `correct`, `no-prose`, `automate-me`), and the TSV logging helper (`scripts/log.sh`) into a host-agnostic Chinese skill set. The 3.3 MB `statechart` compiler subproject was not imported.
+Source: https://github.com/cursor/plugins/tree/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack (v0.15.51). Power-Agent V2 adapts `pstack`'s Mode + 21 Playbooks + 24 progressive Principles + Worker contract architecture, empirical and writing/reflection skills (`arena`, `pa-interrogate`, `pa-swarm`, `figure-it-out`, `show-me-your-work`, `pa-help`, `why`, `how`, `teach`, `blast-radius`, `verify-harness`, `formal-verify`, `in-your-own-words`, `reframe`, `sharpen`, `ketchup`, `ketchup-video`, `bro`, `technical-writing`, `typescript-best-practices`, `recall`, `reflect`, `correct`, `no-prose`, `automate-me`), references (`unslop.md`, `review-bot-triage.md`, `comment-hygiene.md`, `benchmark-checklist.md`), and helper scripts (`scripts/log.sh`, `scripts/worktree-audit.sh`) into a host-agnostic Chinese skill set. The 3.3 MB `statechart` compiler subproject and Bun/TS `watch-pr` CLI were not imported.
 
 MIT License
 

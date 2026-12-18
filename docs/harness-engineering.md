@@ -30,7 +30,9 @@ Agent 无法读取、查询或执行的事实不能稳定约束结果。高价�
 
 ## 宿主送达验证记录
 
-以下记录均为隔离环境（独立 `HOME` / XDG / `CODEX_HOME` / `CLAUDE_CONFIG_DIR` + 本地 loopback 模拟提供方，直接抓取宿主发出的真实 HTTP 请求体）下的实际观察，不涉及用户真实配置；协议单测（`node --test tests/*.test.cjs`）另行覆盖基础脚本逻辑。
+以下记录均为隔离环境（独立 `HOME` / XDG / `CODEX_HOME` / `CLAUDE_CONFIG_DIR` + 本地 loopback 模拟提供方，直接抓取宿主发出的真实 HTTP 请求体）下的实际观察，不涉及用户真实配置；协议单测（`npm run test:hooks`）另行覆盖基础脚本逻辑。
+
+> 注：下表 2026-12-02 实测数据对应 V1（`0.4.0`，23 个 Skill：12 自动 / 11 手动）基线；V2（`0.5.0`，43 个 Skill：8 自动 / 35 手动）已完成 `claude plugin validate .`、`agy plugin validate .` 与全量协议单测（含 `SubagentStart` 及 Factory 隔离），各宿主实机隔离送达复测待补充。
 
 | 宿主 | 当前验证状态（2026-12-02 实测） |
 |---|---|

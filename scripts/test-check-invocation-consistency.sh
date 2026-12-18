@@ -109,4 +109,24 @@ if "$checker" "$fixture"; then
   exit 1
 fi
 
+write_index '| `automatic` | 自动调用 |' '| `manual` | 手动调用 |'
+mkdir -p "$fixture/skills/automatic/references"
+printf '%s\n' '执行 `manual` 完成检查。' >"$fixture/skills/automatic/references/guide.md"
+if "$checker" "$fixture"; then
+  echo 'expected reference-to-manual dependency to fail' >&2
+  exit 1
+fi
+rm -rf "$fixture/skills/automatic/references"
+
+mkdir -p "$fixture/skills/pa-help/references"
+make_skill pa-help 'disable-model-invocation: true' false
+write_index '| `automatic` | 自动调用 |' '| `manual` | 手动调用 |' '| `pa-help` | 手动调用 |'
+printf '%s\n' '`automatic` `/pa-help`' >"$fixture/skills/pa-help/references/catalog.md"
+if "$checker" "$fixture"; then
+  echo 'expected missing skill in pa-help catalog to fail' >&2
+  exit 1
+fi
+printf '%s\n' '`/manual`' >>"$fixture/skills/pa-help/references/catalog.md"
+"$checker" "$fixture"
+
 echo 'OK: invocation consistency regressions covered.'

@@ -28,4 +28,4 @@ disable-model-invocation: true
 - **推荐入口**：1 个首选命令/入口名（若宿主不同，附对应调用写法，如 `/name`、`/skill:name`、`$name`）。
 - **为什么选它**：1–2 句点明它和相邻入口的区分。
 - **可直接发送的示例 Prompt**：放在代码块里，填上用户当前情境。
-- **对应文件**：给出仓库内相对路径方便查阅。
+- **对应路径**：给出插件内相对路径（如 `skills/<name>/SKILL.md` 或 `skills/pa/playbooks/<playbook>.md`；若当前工作区即为 Power-Agent 源码仓库，可直接定位该路径查阅）。

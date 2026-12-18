@@ -6,15 +6,15 @@ Built on a host-agnostic adaptation of `pstack`'s Mode + Playbooks + progressive
 
 ## Design choices
 
-- **Unified main mode + 9 synced shortcuts + 8 non-overlapping auto tools**: Coding, debugging, forensics, refactors, perf sprints, multi-phase planning, and autonomous runs enter the explicit `pa` mode (**21 playbooks + 24 concise principles + 9 built-in modules**). Standalone manual shortcuts mirror those 9 modules, while 8 non-overlapping tools (`why`, `domain-modeling`, `dev-docs`, `research`, `prototype`, `pr`, `wizard`, `writing-for-agents`) remain model-invocable. Unsure what to pick? Run `pa-help`.
-- **Playbooks × orthogonal risk tiers & core–periphery layering**: Playbooks govern execution steps while core–periphery placement and Tier 0/1/2 risk govern rigor. Small peripheral changes use Tier 1 lightweight checks; core, public-contract, security, or concurrency changes trigger Tier 2 dual independent review plus optional `pa-arena` / `pa-interrogate`.
+- **Unified main mode + 9 synced shortcuts + 8 non-overlapping auto tools**: Coding, debugging, forensics, refactors, perf sprints, multi-phase planning, and autonomous runs enter the explicit `pa` mode (**21 playbooks + 24 concise principles + 9 built-in modules**). Standalone manual shortcuts mirror those 9 modules, while 8 non-overlapping tools (`why`, `domain-modeling`, `dev-docs`, `research`, `prototype`, `pr`, `wizard`, `writing-for-agents`) remain model-invocable. Personal or repo-local overlays live at `~/.agents/power-agent/mode.md` and `<repo>/.agents/power-agent/mode.md` (with optional sibling `playbooks/` and `principles/`), decoupling customization from plugin cache paths. Unsure what to pick? Run `pa-help`.
+- **Playbooks × orthogonal risk tiers & core–periphery layering**: Playbooks govern execution steps while core–periphery placement and Tier 0/1/2 risk govern rigor. Small peripheral changes use Tier 1 lightweight checks; core, public-contract, security, or concurrency changes trigger Tier 2 dual independent review plus optional `arena` / `pa-interrogate`.
 - **Upstream `pstack`-aligned autonomy**: Inside an implementation task or `pa` mode, reversible work proceeds without nagging; `pr-delivery` opens ready PRs directly; `autopilot-full` / `shipping` merge bottom-up after independent Swarm verification while honoring operator gates (use `autopilot-stack` to stop at merge-ready without merging). Force-push to shared branches, deploys, destructive data deletion, credentials, and out-of-scope external writes always pause.
-- **Directory-level single-source sync + conflict-free `pa-` prefixes**: 24 principles, 21 playbooks, and `worker.md` stay inside `skills/pa/` as supporting files; 4 core engineering modules (`codebase-design`, `diagnosing-bugs`, `proof-oriented-development`, `code-review`) and 5 `pa-`-prefixed heavy weapons (`pa-arena`, `pa-interrogate`, `pa-swarm`, `pa-figure-it-out`, `pa-show-me-your-work`) sync their `MODULE.md`, `references/`, and `scripts/` from `skills/pa/modules/<name>/` to standalone manual skills via `scripts/sync-pa-modules.py`. `pa-handoff` also carries the `pa-` prefix to avoid colliding with built-in `/handoff`.
+- **Directory-level single-source sync + conflict-free prefixes**: 24 principles, 21 playbooks, and `worker.md` stay inside `skills/pa/` as supporting files; 4 core engineering modules (`codebase-design`, `diagnosing-bugs`, `proof-oriented-development`, `code-review`) and 5 heavy workflows (`arena`, `figure-it-out`, `show-me-your-work`, `pa-interrogate`, `pa-swarm`) sync their `MODULE.md`, `references/`, and `scripts/` from `skills/pa/modules/<name>/` to standalone manual skills via `scripts/sync-pa-modules.py`. `pa-swarm`, `pa-interrogate`, and `pa-handoff` keep the `pa-` prefix to avoid colliding with host built-ins (such as `/swarm` or `/handoff`).
 - **Model-scoped GPT guard**: `hooks/gpt-guard.md` is injected via plugin hooks/extensions on `pi`, OMP, Codex, Claude Code, and Cursor **only when a GPT model is detected**, leaving other models untouched.
 
 ## Skills
 
-**42 skills**: 8 model-invocable (also manually invocable) and 34 manual-only.
+**43 skills**: 8 model-invocable (also manually invocable) and 35 manual-only.
 
 ### Main mode, help router & 9 synced single-source modules
 
@@ -26,11 +26,11 @@ Built on a host-agnostic adaptation of `pstack`'s Mode + Playbooks + progressive
 | [`diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md) | Synced shortcut: tight red-capable feedback loops, discriminating evidence, premise falsification, reverts | Manual |
 | [`proof-oriented-development`](skills/proof-oriented-development/SKILL.md) | Synced shortcut: behavior tests, seam/double choices, vertical red/green slices, and fake-green audits | Manual |
 | [`code-review`](skills/code-review/SKILL.md) | Synced shortcut: requirements + engineering review (with optional `review-package` CLI) | Manual |
-| [`pa-arena`](skills/pa-arena/SKILL.md) | Synced shortcut: spawn parallel candidate solutions, cross-judge, pick a base, graft strengths, verify | Manual |
+| [`arena`](skills/arena/SKILL.md) | Synced shortcut: spawn parallel candidate solutions, cross-judge, pick a base, graft strengths, verify | Manual |
 | [`pa-interrogate`](skills/pa-interrogate/SKILL.md) | Synced shortcut: adversarial runtime review where only executed reproductions survive | Manual |
 | [`pa-swarm`](skills/pa-swarm/SKILL.md) | Synced shortcut: fan out parallel workers across slices or races and aggregate verified results | Manual |
-| [`pa-figure-it-out`](skills/pa-figure-it-out/SKILL.md) | Synced shortcut: design an auditable experiment workflow for large unfamiliar work and run unit by unit | Manual |
-| [`pa-show-me-your-work`](skills/pa-show-me-your-work/SKILL.md) | Synced shortcut: append-only TSV decision trail (`log.sh`), transcript audit, and independent review | Manual |
+| [`figure-it-out`](skills/figure-it-out/SKILL.md) | Synced shortcut: design an auditable experiment workflow for large unfamiliar work and run unit by unit | Manual |
+| [`show-me-your-work`](skills/show-me-your-work/SKILL.md) | Synced shortcut: append-only TSV decision trail (`log.sh`), transcript audit, and independent review | Manual |
 
 ### Non-overlapping auto tools (8)
 
@@ -65,6 +65,7 @@ Built on a host-agnostic adaptation of `pstack`'s Mode + Playbooks + progressive
 | Skill | Purpose | Invocation |
 |---|---|---|
 | [`ketchup`](skills/ketchup/SKILL.md) | Plain-language catch-up with visuals and every pending human decision ready to call | Manual |
+| [`ketchup-video`](skills/ketchup-video/SKILL.md) | Short subtitled silent slide video catch-up with waiting decisions listed underneath | Manual |
 | [`bro`](skills/bro/SKILL.md) | Restate the previous message in plain human language with no jargon | Manual |
 | [`technical-writing`](skills/technical-writing/SKILL.md) | Layered technical writing standard (Diátaxis, Google developer style, STE, Global English) | Manual |
 | [`pa-handoff`](skills/pa-handoff/SKILL.md) | Create a compact portable handoff snapshot pointing to authoritative state | Manual |

@@ -224,6 +224,20 @@ class ReferenceCheckerTests(unittest.TestCase):
         self.assertIn("README.md:2: missing Markdown anchor", result.stderr)
         self.assertEqual(result.stderr.count("\n"), 1)
 
+    def test_module_root_and_unexported_skill_dir_env_var(self) -> None:
+        self.write("skills/pa/SKILL.md", "# PA\n")
+        self.write(
+            "skills/pa/modules/logger/MODULE.md",
+            "# Logger\nUse `scripts/log.sh`.\n```bash\n\"$SKILL_DIR/scripts/log.sh\"\n```\n",
+        )
+        self.write("skills/pa/modules/logger/scripts/log.sh", "#!/usr/bin/env bash\n")
+        result = self.run_check("skills")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("skills/pa/modules/logger/MODULE.md:4:", result.stderr)
+        self.assertIn("unexported/ambiguous skill path env var", result.stderr)
+        self.assertNotIn("missing local target", result.stderr)
+        self.assertEqual(result.stderr.count("\n"), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

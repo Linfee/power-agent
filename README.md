@@ -7,24 +7,25 @@
 ## 核心取舍
 
 - **统一主 Mode + 单点快捷 + 8 个无重叠自动工具**：编码、排障、重构、取证、性能冲刺、多阶段规划与长程收敛统一走主 Mode `pa`（路由 **21 条 Playbook**、按需加载 **24 条精简 Principles** 与 **9 个内置单真源模块**）；不进完整模式时可直接手敲 9 个同源快捷入口；`why` / `domain-modeling` / `dev-docs` / `research` / `prototype` / `pr` / `wizard` / `writing-for-agents` 保持自动触发；不确定选哪个入口先问 `pa-help`（只帮选给 prompt，不抢跑）。
-- **Playbook × 风险正交，核心—外围分层**：Playbook 管推进路径，核心—外围位置与 Tier 0/1/2 风险管审查投入。外围小改动用 Tier 1 轻量核对；核心层、公共契约、安全或并发变更用 Tier 2 双独立审查 + review–fix 循环，按需叠加 `pa-arena` / `pa-interrogate`。
+- **Playbook × 风险正交，核心—外围分层**：Playbook 管推进路径，核心—外围位置与 Tier 0/1/2 风险管审查投入。外围小改动用 Tier 1 轻量核对；核心层、公共契约、安全或并发变更用 Tier 2 双独立审查 + review–fix 循环，按需叠加 `arena` / `pa-interrogate`。
 - **自主边界向原版 `pstack` 看齐**：进入明确实施任务或 `pa` 模式后，可逆工程动作直接推进，交付流程开 ready PR，`autopilot-full` / `shipping` 在经独立 Swarm 实证且守住用户门禁后自底向上合入（只想推进到绿灯待合入用 `autopilot-stack`）；强推共享分支、生产部署、不可逆删数据、真实密钥/权限变更及越界外部发消息始终停手确认。
-- **9 个目录模块单真源同步 + `pa-` 前缀防撞**：24 条 Principles、21 条 Playbooks 与 `worker.md` 收在 `skills/pa/` 内作为普通支持文件；4 个核心工程模块（`codebase-design`、`diagnosing-bugs`、`proof-oriented-development`、`code-review`）与 5 个带 `pa-` 前缀重武器（`pa-arena`、`pa-interrogate`、`pa-swarm`、`pa-figure-it-out`、`pa-show-me-your-work`）均以 `skills/pa/modules/<name>/MODULE.md`（及附带 `references/`、`scripts/`）为唯一真源，由 `scripts/sync-pa-modules.py` 同步到独立手动入口；`pa-handoff` 同样带前缀避撞内置 `handoff`。
+- **9 个目录模块单真源同步 + 防撞前缀**：24 条 Principles、21 条 Playbooks 与 `worker.md` 收在 `skills/pa/` 内作为普通支持文件；4 个核心工程模块（`codebase-design`、`diagnosing-bugs`、`proof-oriented-development`、`code-review`）与 5 个重武器（`arena`、`figure-it-out`、`show-me-your-work`、`pa-interrogate`、`pa-swarm`）均以 `skills/pa/modules/<name>/MODULE.md`（及附带 `references/`、`scripts/`）为唯一真源，由 `scripts/sync-pa-modules.py` 同步到独立手动入口；`pa-swarm`、`pa-interrogate`、`pa-handoff` 保留 `pa-` 前缀避撞内置命令。
 - **模型缺陷用薄护栏隔离**：针对 GPT 系列模型过度防御、擅自加戏、静默兜底与提前抽象的倾向，提供独立的 `hooks/gpt-guard.md`，在 `pi`、OMP、Codex、Claude Code、Cursor 上**仅检测到 GPT 模型时注入**，不污染其他模型。
 
 ## 怎么用
 
 - 不知道该用哪个 Skill → 手动调用 `pa-help`（返回唯一首选与现成 prompt）。
 - 完整工程模式（21 条 Playbook：特性 / 排障 / 重构 / 活进程与离线取证 / 性能与冲刺 / 像素等价 / 多阶段计划 / 盲测 Eval / PR 交付与托管 / `autopilot-full` 与 `autopilot-stack` / 无人值守）→ 手动调用 `pa`。
-- 单点调用核心工程模块或重型武器 → 手动 `codebase-design` / `diagnosing-bugs` / `proof-oriented-development` / `code-review` / `pa-arena` / `pa-interrogate` / `pa-swarm` / `pa-figure-it-out` / `pa-show-me-your-work`。
+- 单点调用核心工程模块或重型武器 → 手动 `codebase-design` / `diagnosing-bugs` / `proof-oriented-development` / `code-review` / `arena` / `pa-interrogate` / `pa-swarm` / `figure-it-out` / `show-me-your-work`。
 - 无重叠自动工具 → 直接描述目标触发 `why` / `domain-modeling` / `research` / `prototype` / `dev-docs` / `pr` / `wizard` / `writing-for-agents`。
 - 理解代码、教学与思维打磨 → 手动 `how` / `teach` / `blast-radius` / `reframe` / `sharpen` / `in-your-own-words` / `grilling`。
-- 交接、恢复、播报与演化 → 手动 `pa-handoff` / `recall` / `ketchup` / `bro` / `reflect` / `correct` / `no-prose` / `automate-me`。
+- 交接、恢复、播报与演化 → 手动 `pa-handoff` / `recall` / `ketchup` / `ketchup-video` / `bro` / `reflect` / `correct` / `no-prose` / `automate-me`。
+- 定制个人或项目 Mode（插件安装零断链）→ 放入 `~/.agents/power-agent/mode.md` 或 `<repo>/.agents/power-agent/mode.md`（同目录可按需放 `playbooks/`、`principles/`），`/pa` 启动时自动叠加覆盖，或运行 `automate-me` 自动沉淀。
 - 项目验证与仓库维护 → 手动 `verify-harness` / `formal-verify` / `typescript-best-practices` / `triage` / `improve-codebase-architecture` / `knowledge-navigation` / `setup-power-agent`。
 
 ## Skills
 
-共 **42 个 Skill**：8 个允许模型调用（用户亦可手动调用），34 个仅手动调用。
+共 **43 个 Skill**：8 个允许模型调用（用户亦可手动调用），35 个仅手动调用。
 
 ### 主模式、向导与 9 个单真源同步模块
 
@@ -36,11 +37,11 @@
 | [`diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md) | 单真源快捷：紧反馈环、区分性证据、前提证伪与猜想回滚定位根因 | 手动 |
 | [`proof-oriented-development`](skills/proof-oriented-development/SKILL.md) | 单真源快捷：行为测试、边界与替身选择、Red/Green 纵向切片与假绿排查 | 手动 |
 | [`code-review`](skills/code-review/SKILL.md) | 单真源快捷：需求与工程双维代码审查（附 `review-package` CLI） | 手动 |
-| [`pa-arena`](skills/pa-arena/SKILL.md) | 单真源快捷：并行派多候选解竞争高风险任务，经独立评审选基底、手工嫁接与实测 | 手动 |
+| [`arena`](skills/arena/SKILL.md) | 单真源快捷：并行派多候选解竞争高风险任务，经独立评审选基底、手工嫁接与实测 | 手动 |
 | [`pa-interrogate`](skills/pa-interrogate/SKILL.md) | 单真源快捷：运行态对抗审查，只保留真实运行命令证明破坏意图的缺陷 | 手动 |
 | [`pa-swarm`](skills/pa-swarm/SKILL.md) | 单真源快捷：并行扇出切片调查、批量核验或同题竞速，严格按证据汇总 | 手动 |
-| [`pa-figure-it-out`](skills/pa-figure-it-out/SKILL.md) | 单真源快捷：无现成流程时先为复杂跨模块工作设计可审计实验工作流再逐单元推进 | 手动 |
-| [`pa-show-me-your-work`](skills/pa-show-me-your-work/SKILL.md) | 单真源快捷：长程或无人值守任务的 append-only TSV 决策日志（附 `log.sh` 与复核） | 手动 |
+| [`figure-it-out`](skills/figure-it-out/SKILL.md) | 单真源快捷：无现成流程时先为复杂跨模块工作设计可审计实验工作流再逐单元推进 | 手动 |
+| [`show-me-your-work`](skills/show-me-your-work/SKILL.md) | 单真源快捷：长程或无人值守任务的 append-only TSV 决策日志（附 `log.sh` 与复核） | 手动 |
 
 ### 无重叠自动工具（8 个）
 
@@ -75,6 +76,7 @@
 | Skill | 用途 | 调用 |
 |---|---|---|
 | [`ketchup`](skills/ketchup/SKILL.md) | 大白话与视觉图速报自上次消息后的变化，并列出所有待人类拍板的事项 | 手动 |
+| [`ketchup-video`](skills/ketchup-video/SKILL.md) | 用带底部字幕的无声幻灯片短视频汇报近期变化，下方列出待人类拍板的事项 | 手动 |
 | [`bro`](skills/bro/SKILL.md) | 快捷宏：把上一条回复去行话，用直白简短的人话重新说一遍 | 手动 |
 | [`technical-writing`](skills/technical-writing/SKILL.md) | Diátaxis 四分法、Google 风格与 STE 无歧义分层技术写作标准 | 手动 |
 | [`pa-handoff`](skills/pa-handoff/SKILL.md) | 离开会话或换宿主前主动创建简洁可携带的交接快照与权威指针 | 手动 |

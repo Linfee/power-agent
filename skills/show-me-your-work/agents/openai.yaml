@@ -1,5 +1,5 @@
 interface:
-  display_name: "PA Show Me Your Work"
+  display_name: "Show Me Your Work"
   short_description: "Maintain an append-only TSV decision trail with transcript audit and independent review"
 
 policy:

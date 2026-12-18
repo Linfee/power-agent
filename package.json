@@ -5,7 +5,8 @@
   "license": "MIT",
   "keywords": ["pi-package"],
   "scripts": {
-    "test": "node --test tests/*.test.cjs"
+    "test": "python3 scripts/sync-pa-modules.py --check && python3 scripts/test-sync-pa-modules.py && python3 scripts/check-description-length.py && bash scripts/check-invocation-consistency.sh && bash scripts/test-check-invocation-consistency.sh && python3 scripts/check-skill-references.py && python3 scripts/test-check-skill-references.py && node --test tests/*.test.cjs && bash skills/pa/scripts/test-worktree-audit.sh && bash skills/pa/modules/show-me-your-work/scripts/test-log.sh && bash skills/show-me-your-work/scripts/test-log.sh && bash skills/code-review/scripts/test-review-package.sh && bash skills/pa/modules/code-review/scripts/test-review-package.sh && python3 skills/wizard/scripts/test-template.py && bash -n skills/wizard/scripts/template.sh",
+    "test:hooks": "node --test tests/*.test.cjs"
   },
   "pi": {
     "extensions": ["./pi-extension/index.mjs"],

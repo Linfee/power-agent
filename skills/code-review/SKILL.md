@@ -45,12 +45,13 @@ disable-model-invocation: true
 
 ## 5. 可选审查包
 
-需要给外部或独立 reviewer 传递包含 untracked 文件的完整 diff 时，从本模块安装目录运行 [review-package](scripts/review-package)（不要默认生成无人消费的包）：
+需要给外部或独立 reviewer 传递包含 untracked 文件的完整 diff 时，从当前打开的 `MODULE.md`（经 `/pa` 触发时为 `skills/pa/modules/code-review`）或 `SKILL.md`（独立调用时为 `skills/code-review`）所在目录运行 [review-package](scripts/review-package)（不要默认生成无人消费的包，也不要假定宿主已导出目录变量）：
 
 ```bash
+# MODULE_DIR 为当前打开的 MODULE.md 或 SKILL.md 所在目录
 (
   cd "$TARGET_REPO" || exit 1
-  "$REVIEW_SKILL_DIR/scripts/review-package" --base "$BASE_SHA" -- src
+  "$MODULE_DIR/scripts/review-package" --base "$BASE_SHA" -- src
 )
 ```
 

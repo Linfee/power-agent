@@ -79,14 +79,14 @@ awk '
 ' "$doc_file" > "$example"
 [[ -s "$example" ]]
 example_output="$repo/nested cwd/ignored output/documented-success.diff"
-(cd "$repo" && TARGET_REPO="$repo" REVIEW_SKILL_DIR="${script_dir%/scripts}" \
+(cd "$repo" && TARGET_REPO="$repo" MODULE_DIR="${script_dir%/scripts}" \
   BASE_SHA=HEAD REVIEW_OUTPUT="$example_output" bash +e "$example") >/dev/null
 grep -Eq 'staged change' "$example_output"
 
 printf 'not a directory\n' > "$tmp/non-directory target"
 for invalid_target in "$tmp/missing target" "$tmp/non-directory target"; do
   failed_output="$repo/nested cwd/ignored output/failed-$(basename "$invalid_target").diff"
-  if (cd "$repo" && TARGET_REPO="$invalid_target" REVIEW_SKILL_DIR="${script_dir%/scripts}" \
+  if (cd "$repo" && TARGET_REPO="$invalid_target" MODULE_DIR="${script_dir%/scripts}" \
     BASE_SHA=HEAD REVIEW_OUTPUT="$failed_output" bash +e "$example") >/dev/null 2>&1; then
     echo "documented entry point continued after entering the target failed" >&2
     exit 1

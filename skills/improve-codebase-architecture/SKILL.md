@@ -34,4 +34,4 @@ disable-model-invocation: true
 
 ## 4. 讨论与选择
 
-这一步不急着定具体接口签名。先请用户选择想深入的候选或调整范围；选定后再逐轮澄清真实约束、模块职责、seam 边界与保留测试，按需参考 [design-it-twice.md](../pa/modules/codebase-design/references/design-it-twice.md) 比较接口，并用 `domain-modeling` 判断新术语或“带承载理由的拒绝”是否值得写入词汇表或 ADR（临时理由如“现在没空”不建 ADR）。
+这一步不急着定具体接口签名。先请用户选择想深入的候选或调整范围；选定后再逐轮澄清真实约束、模块职责、seam 边界与保留测试，按需参考 [design-it-twice.md](../codebase-design/references/design-it-twice.md) 比较接口，并用 `domain-modeling` 判断新术语或“带承载理由的拒绝”是否值得写入词汇表或 ADR（临时理由如“现在没空”不建 ADR）。

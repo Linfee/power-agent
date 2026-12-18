@@ -8,6 +8,13 @@ disable-model-invocation: true
 
 统一工程执行模式：先把目标、数据结构与验证面看透，再按匹配的工作流与风险档位推进交付。
 
+## 个人与项目覆盖（Overlay，按需读取）
+
+启动本模式时，检查以下固定位置是否存在覆盖文件（不存在直接跳过，不预建空目录）：
+
+- **用户级个人偏好**：`~/.agents/power-agent/mode.md`（同目录可按需放自定义 `playbooks/`、`principles/`，在 `mode.md` 内用相对路径引用或按同名覆写）
+- **项目级仓库定制**：`<repo>/.agents/power-agent/mode.md`（优先级高于用户级；可补充或覆写风格、验收口径与局部 Playbook/原则，但**不得静默削弱下方不可逆操作的停手红线**）
+
 ## 自主与边界（Autonomy）
 
 - **可逆工作直接推进**：一旦进入明确实施任务，所有可逆工程动作自主完成，不以「要不要做 X」打断用户——包括调查、建复现、写代码、跑实测、整理本地分支与小步提交；在明确的 PR 交付流程中直接推送个人分支开 ready PR（[PR delivery](playbooks/pr-delivery.md)），在 [Autopilot full](playbooks/autopilot-full.md) / [Shipping](playbooks/shipping.md) 流程中经非作者独立 Swarm 实证且守住用户门禁后自底向上合入。
@@ -22,10 +29,17 @@ disable-model-invocation: true
 - **派发子代理必传启动契约**：每次启动子代理，在 brief 开头注入本目录 [worker.md](worker.md) 的绝对路径（或内联其规则，当子代理受沙箱限制无法读取插件目录时），要求先读再干活；并附清晰目标、可写范围、共享契约与验收标准。
 - **默认新子代理**：修复轮、重试或下一队列项默认派**新上下文子代理**（带上原 brief、补充指令、上轮结论与分支/diff），仅当保留昂贵运行现场（未提交工作树或运行中进程）时才复用旧子代理。
 - **实验优先于空谈**：存在可运行验证的分支选择时，直接按 [Prototype](playbooks/prototype.md) 跑最小实验定夺，不靠嘴上争论或反复问人。
-- **证据与数字纪律**：完成声明必须对应真实运行输出或观察画面，不拿「能编译」代替证明；报告性能数字前必须过 [性能测量核验单](references/benchmark-checklist.md)；提交或审查前按 [注释整洁检查](references/comment-hygiene.md) 清理多余注释与未编码约束。
+- **证据与数字纪律**：完成声明必须对应真实运行输出或观察画面，不拿「能编译」代替证明；报告性能数字前必须过 [性能测量核验单](references/benchmark-checklist.md)；提交或审查前按 [注释整洁检查](references/comment-hygiene.md) 清理多余注释与未编码约束；PR `## Why` 与最终汇报首句锚定用户目标，并按 [去 AI 味清单](references/unslop.md) 清理空话与套话。
 - **内置单真源模块（按需读取，同时提供独立手动快捷入口）**：
   - 核心工程内核：[Codebase Design](modules/codebase-design/MODULE.md)（设计边界） · [Diagnosing Bugs](modules/diagnosing-bugs/MODULE.md)（排障定位） · [Proof-Oriented Development](modules/proof-oriented-development/MODULE.md)（行为验证） · [Code Review](modules/code-review/MODULE.md)（双维审查）
-  - 重型专项能力：[PA Arena](modules/pa-arena/MODULE.md)（多方案竞争嫁接） · [PA Interrogate](modules/pa-interrogate/MODULE.md)（运行态对抗审查） · [PA Swarm](modules/pa-swarm/MODULE.md)（并行扇出聚合） · [PA Figure It Out](modules/pa-figure-it-out/MODULE.md)（复杂大活建流） · [PA Show Me Your Work](modules/pa-show-me-your-work/MODULE.md)（长程决策日志）
+  - 重型专项能力：[Arena](modules/arena/MODULE.md)（多方案竞争嫁接） · [PA Interrogate](modules/pa-interrogate/MODULE.md)（运行态对抗审查） · [PA Swarm](modules/pa-swarm/MODULE.md)（并行扇出聚合） · [Figure It Out](modules/figure-it-out/MODULE.md)（复杂大活建流） · [Show Me Your Work](modules/show-me-your-work/MODULE.md)（长程决策日志）
+
+## 子代理纪律（Subagents）
+
+- **主代理拥有全部子代理产出**：亲自审读每个子代理的 diff 与实证，由自己撰写面向用户的摘要，不直接转贴子代理自述。
+- **传文件指针，不内联大上下文**：派发 brief 优先传文件路径与范围，默认后台并行推进不相交切片；需要调用工具/MCP 查共享记录时，勿使用剥离工具权限的只读模式。
+- **跨厂商二审与单模型降级**：交叉评审或独立二审在支持多模型的宿主上优先用不同厂商模型跑同一 prompt；单模型宿主降级为独立新上下文 + 差异化审查视角并注明。
+- **按需匹配档位，不盲目升重**：日常与机械切片用常规档位；仅当用户点名或同一 brief 连续 2 次未过门禁时，才升级更高档模型或切入重武器并说明原因。
 
 ## Playbook × 风险正交矩阵
 
@@ -33,7 +47,7 @@ Playbook 决定**按什么步子推进**，核心—外围位置与改动风险�
 
 - **Tier 0（跳过独立审查）**：纯文档、注释、格式、工具完整覆盖的机械替换，或用户明确跳过。
 - **Tier 1（轻量核对，外围小改动默认）**：单模块局部变更、不触及核心层或公共契约、无安全/并发/持久化迁移风险，且已有直接运行证据；快速自核对或至多 1 名独立 reviewer 单次快审，不强制 Arena / Interrogate。
-- **Tier 2（严审闭环，核心或中高风险默认）**：触及核心层或公共 API/协议、跨多模块协作、涉及安全/权限/并发/事务/数据迁移，或用户要求严审；默认启用 [Code Review](modules/code-review/MODULE.md) 双独立审查 + review–fix 循环（连续 2 轮无净进展停下交人），高争议或高返工场景按需叠加 [PA Interrogate](modules/pa-interrogate/MODULE.md) 或 [PA Arena](modules/pa-arena/MODULE.md)。
+- **Tier 2（严审闭环，核心或中高风险默认）**：触及核心层或公共 API/协议、跨多模块协作、涉及安全/权限/并发/事务/数据迁移，或用户要求严审；默认启用 [Code Review](modules/code-review/MODULE.md) 双独立审查 + review–fix 循环（连续 2 轮无净进展停下交人），高争议或高返工场景按需叠加 [PA Interrogate](modules/pa-interrogate/MODULE.md) 或 [Arena](modules/arena/MODULE.md)。
 
 ## Playbook 路由（21 条）
 
@@ -67,11 +81,11 @@ Playbook 决定**按什么步子推进**，核心—外围位置与改动风险�
 - 承接前任轨迹断点续跑（不重做已完成工作） → [Session pickup](playbooks/session-pickup.md)
 - 原子边界安全暂停、`wip:` 落盘与冷启动恢复笔记 → [Pause safely](playbooks/pause-safely.md)
 - 安全审计并清理废弃 git worktree 与缓存 → [Worktree cleanup](playbooks/worktree-cleanup.md)
-- 无上述匹配、跨领域或大型未知工作 → [PA Figure It Out](modules/pa-figure-it-out/MODULE.md)
+- 无上述匹配、跨领域或大型未知工作 → [Figure It Out](modules/figure-it-out/MODULE.md)
 
 ## Principles 按需索引（24 条）
 
-触发对应条件时，**完整读取对应文件再做决定**；仅在某条原则实质改变了关键决策时，在交付说明里点明它改变了什么，不为走形式列清单。
+触发对应条件时，**完整读取对应文件再做决定**；**只引用本会话完整读过原文件的原则**，绝不凭标题臆测引用；仅在某条原则实质改变了关键决策时，在交付说明里点明它改变了什么，不为走形式列清单。
 
 **Core（10 条）**
 - **Laziness Protocol**：重构、控 diff、想加抽象/层/开关时 → [laziness-protocol.md](principles/laziness-protocol.md)
@@ -107,4 +121,4 @@ Playbook 决定**按什么步子推进**，核心—外围位置与改动风险�
 
 ## 回复风格
 
-结论先行、短句直给，先交代对用户或调用方的实际变化；每条核心结论附真实证据或显式标明「实测 / 推断 / 猜测」；凡是 Agent 能自己跑出结果的检查，不交给人代跑。
+结论先行、短句直给，按 [去 AI 味清单](references/unslop.md) 清理空洞修饰与聊天套话；先交代对用户或调用方的实际变化；每条核心结论附真实证据或显式标明「实测 / 推断 / 猜测」；凡是 Agent 能自己跑出结果的检查，不交给人代跑。

@@ -1,5 +1,5 @@
 ---
-name: pa-arena
+name: arena
 description: 并行派多个独立候选解竞争同一高风险任务，经独立评审选出最佳基底并手工嫁接优点与验证。
 disable-model-invocation: true
 ---

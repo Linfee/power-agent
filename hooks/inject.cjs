@@ -80,11 +80,17 @@ function hasPayloadModel(payload) {
   );
 }
 
+function isClaudeCodeRuntime(env) {
+  if (env.PLUGIN_ROOT || env.DROID_PLUGIN_ROOT || env.FACTORY_PLUGIN_ROOT) return false;
+  if (env.CLAUDE_PLUGIN_ROOT === '/PLUGIN_ROOT_NOT_EXPANDED_ERROR') return false;
+  return Boolean(env.CLAUDE_PLUGIN_ROOT || env.CLAUDECODE || env.CLAUDE_PROJECT_DIR);
+}
+
 async function main() {
   const { event, format } = parseArgs(process.argv.slice(2));
   const payload = await readPayload();
   let modelInfo = payload;
-  if (!hasPayloadModel(payload) && format === 'claude' && !process.env.PLUGIN_ROOT) {
+  if (!hasPayloadModel(payload) && format === 'claude' && isClaudeCodeRuntime(process.env)) {
     modelInfo = resolveClaudeModel(payload, process.env, event);
   }
   if (!isGptModel(modelInfo)) {

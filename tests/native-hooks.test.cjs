@@ -9,10 +9,10 @@ const { spawn, spawnSync } = require('node:child_process');
 
 const repo = path.resolve(__dirname, '..');
 const hosts = [
-  { name: 'claude', root: 'CLAUDE_PLUGIN_ROOT', format: 'claude', configs: { SessionStart: 'hooks/hooks.json' } },
+  { name: 'claude', root: 'CLAUDE_PLUGIN_ROOT', format: 'claude', configs: { SessionStart: 'hooks/hooks.json', SubagentStart: 'hooks/hooks.json' } },
   { name: 'codex', root: 'PLUGIN_ROOT', format: 'claude', configs: { SessionStart: 'hooks/codex.json', SubagentStart: 'hooks/codex.json' } },
   { name: 'cursor', root: 'CURSOR_PLUGIN_ROOT', format: 'cursor', configs: { sessionStart: 'hooks/cursor.json', subagentStart: 'hooks/cursor.json' } },
-  { name: 'factory', root: 'CLAUDE_PLUGIN_ROOT', format: 'claude', configs: { SessionStart: 'hooks/hooks.json' } },
+  { name: 'factory', root: 'CLAUDE_PLUGIN_ROOT', format: 'claude', configs: { SessionStart: 'hooks/hooks.json', SubagentStart: 'hooks/hooks.json' } },
 ];
 
 function fixture(t) {
@@ -168,4 +168,28 @@ test('claude hook falls back to gateway env/settings when SessionStart stdin omi
   });
   assert.equal(nonGptRes.status, 0, nonGptRes.stderr);
   assert.deepEqual(JSON.parse(nonGptRes.stdout), {});
+
+  const subagentPayload = JSON.stringify({ session_id: 's1', cwd: f.cwd, hook_event_name: 'SubagentStart' });
+  const subGptRes = run(claude, 'SubagentStart', f, subagentPayload, {
+    ANTHROPIC_MODEL: 'claude-sonnet-4-5',
+    CLAUDE_CODE_SUBAGENT_MODEL: 'gpt-5.6-terra-fast',
+  });
+  assert.equal(subGptRes.status, 0, subGptRes.stderr);
+  assert.deepEqual(JSON.parse(subGptRes.stdout), { hookSpecificOutput: { hookEventName: 'SubagentStart', additionalContext: guard } });
+});
+
+test('factory hook does not fall back to Claude gateway env or settings when stdin omits model', t => {
+  const f = fixture(t);
+  const factory = hosts.find(h => h.name === 'factory');
+  fs.writeFileSync(path.join(f.home, 'settings.json'), JSON.stringify({ model: 'gpt-5.4' }));
+  const payload = JSON.stringify({ session_id: 'f1', cwd: f.cwd, hook_event_name: 'SessionStart' });
+
+  for (const event of ['SessionStart', 'SubagentStart']) {
+    const res = run(factory, event, f, payload, {
+      ANTHROPIC_MODEL: 'gpt-5.4',
+      CLAUDE_CODE_SUBAGENT_MODEL: 'gpt-5.4',
+    });
+    assert.equal(res.status, 0, `${event}: ${res.stderr}`);
+    assert.deepEqual(JSON.parse(res.stdout), {}, `factory/${event} must not inherit Claude gateway settings`);
+  }
 });

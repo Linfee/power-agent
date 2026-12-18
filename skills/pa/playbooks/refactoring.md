@@ -2,7 +2,7 @@
 
 **你对外部契约负责。结构改变，外部行为绝对不变。**
 
-若重构途中暴露出真实 bug 或缺失功能，将其剥离——先在锚定的行为契约下完成结构整理，再单开修复或功能变更。跨多子系统的大规模重写转交 [PA Figure It Out](../modules/pa-figure-it-out/MODULE.md)。
+若重构途中暴露出真实 bug 或缺失功能，将其剥离——先在锚定的行为契约下完成结构整理，再单开修复或功能变更。跨多子系统的大规模重写转交 [Figure It Out](../modules/figure-it-out/MODULE.md)。
 
 1. **先钉死行为契约（Pin）**：重构前先摸清现有行为，若缺乏行为测试，先补 characterization test、快照或等价性校验脚本。类型检查和 lint 通过不是行为锚定。
 2. **先定目标形状与减法路径**：按 [Codebase Design](../modules/codebase-design/MODULE.md) 与 [redesign-from-first-principles.md](../principles/redesign-from-first-principles.md) 确认重构确实能消除重复分支、隐藏状态或非法状态；如果现有代码虽平淡但清晰局部，不要为了「好看」强行重构。先删死代码、折叠单调用方透传层、清理冗余校验与孤儿引用，再用最小改动抵达目标形状；缺乏收益的顺手清理一律撤回。

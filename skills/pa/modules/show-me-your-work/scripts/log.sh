@@ -22,11 +22,13 @@ if [ ! -s "$logfile" ]; then
 fi
 
 ts="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-# Keep cells single-line and neutralize spreadsheet formula prefixes (=, +, -, @).
+# Keep cells single-line and neutralize spreadsheet formula prefixes (=, +, -, @),
+# even when preceded by spaces or tabs/newlines converted to spaces.
 clean() {
-	local v
+	local v trimmed
 	v=$(printf '%s' "$1" | tr '\t\n\r' '   ')
-	case "$v" in
+	trimmed="${v#"${v%%[![:space:]]*}"}"
+	case "$trimmed" in
 		=*|+*|-*|@*) printf "'%s" "$v" ;;
 		*) printf '%s' "$v" ;;
 	esac
