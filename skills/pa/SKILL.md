@@ -29,7 +29,8 @@ disable-model-invocation: true
 - **派发子代理必传启动契约**：每次启动子代理，在 brief 开头注入本目录 [worker.md](worker.md) 的绝对路径（或内联其规则，当子代理受沙箱限制无法读取插件目录时），要求先读再干活；并附清晰目标、可写范围、共享契约与验收标准。
 - **默认新子代理**：修复轮、重试或下一队列项默认派**新上下文子代理**（带上原 brief、补充指令、上轮结论与分支/diff），仅当保留昂贵运行现场（未提交工作树或运行中进程）时才复用旧子代理。
 - **实验优先于空谈**：存在可运行验证的分支选择时，直接按 [Prototype](playbooks/prototype.md) 跑最小实验定夺，不靠嘴上争论或反复问人。
-- **证据与数字纪律**：完成声明必须对应真实运行输出或观察画面，不拿「能编译」代替证明；报告性能数字前必须过 [性能测量核验单](references/benchmark-checklist.md)；提交或审查前按 [注释整洁检查](references/comment-hygiene.md) 清理多余注释与未编码约束；PR `## Why` 与最终汇报首句锚定用户目标，并按 [去 AI 味清单](references/unslop.md) 清理空话与套话。
+- **证据与数字纪律**：完成声明必须对应真实运行输出或观察画面，不拿「能编译」代替证明。报告性能数字前过 [性能测量核验单](references/benchmark-checklist.md)；提交或审查前过 [注释整洁检查](references/comment-hygiene.md)；PR `## Why` 与最终汇报首句锚定用户目标，并按 [去 AI 味清单](references/unslop.md) 清理空话与套话。
+- **视觉改动首轮交付截图**：涉及 UI、页面或渲染产物改动时，将关键终态截图保存在仓库外的用户可访问路径（优先宿主会话 scratch / artifact 目录），并在首轮回复直接展示或附路径（改版或视觉修复附前后对比，标明视口与状态），不用文字或像素测量数值替代画面；收尾只清中间调试废图、不删交付截图，仅回归基线或明确要求时入库。
 - **内置单真源模块（按需读取，同时提供独立手动快捷入口）**：
   - 核心工程内核：[Codebase Design](modules/codebase-design/MODULE.md)（设计边界） · [Diagnosing Bugs](modules/diagnosing-bugs/MODULE.md)（排障定位） · [Proof-Oriented Development](modules/proof-oriented-development/MODULE.md)（行为验证） · [Code Review](modules/code-review/MODULE.md)（双维审查）
   - 重型专项能力：[Arena](modules/arena/MODULE.md)（多方案竞争嫁接） · [PA Interrogate](modules/pa-interrogate/MODULE.md)（运行态对抗审查） · [PA Swarm](modules/pa-swarm/MODULE.md)（并行扇出聚合） · [Figure It Out](modules/figure-it-out/MODULE.md)（复杂大活建流） · [Show Me Your Work](modules/show-me-your-work/MODULE.md)（长程决策日志）

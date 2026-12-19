@@ -14,8 +14,8 @@
    - 常规明确切片：直接实施或委派新上下文子代理（带 [worker.md](../worker.md)、具体文件路径、已定数据形状与验收标准），行为变更按 [Proof-Oriented Development](../modules/proof-oriented-development/MODULE.md) 走 Red/Green 纵向切片。**禁止返回「standing by / 正在等待嵌套子代理」这类空等回复**；修改上游派生文件前先回查源文件防漂移。
    - 触及核心层、高返工成本且存在多种本质不同实现形状：启用 [Arena](../modules/arena/MODULE.md) 做多候选竞争与嫁接（外围低风险 Tier 1 改动不强制 Arena）。
    - 共享底层能力改进时，同步迁移所有受影响调用方并逐一验证。
-5. **在匹配的真实面上验证**：跑齐行为测试与真实使用面验证（UI 看真实渲染、CLI 跑真实命令、服务跑真实请求）；「未确定」或换面验证不算通过。
+5. **在匹配的真实面上验证**：跑齐行为测试与真实使用面验证（UI 看并附真实渲染截图、CLI 跑真实命令、服务跑真实请求）；「未确定」或换面验证不算通过。
 6. **审查与收口**：先过 [comment-hygiene.md](../references/comment-hygiene.md)，再按 Tier 0/1/2 执行审查（外围小功能 Tier 1；核心层/公共契约/安全并发走 [Code Review](../modules/code-review/MODULE.md) Tier 2 双独立审查 + review–fix 循环；设计有实质争议时叠加 [PA Interrogate](../modules/pa-interrogate/MODULE.md)）。
 7. **整理提交与交付**：按 [sequence-verifiable-units.md](../principles/sequence-verifiable-units.md) 整理为小步可验证的提交序列；需要开 PR 时走 [PR delivery](pr-delivery.md)。
 
-**交付**：实现了什么、关键数据结构与取舍、吞吐量检查点（如适用）、真实运行证据、审查结论与未验证面。
+**交付**：实现了什么、关键数据结构与取舍、吞吐量检查点（如适用）、真实运行与视觉证据、审查结论与未验证面。

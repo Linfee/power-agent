@@ -13,4 +13,4 @@
    - Tier 2（核心层、并发、安全或数据一致性）：走 [Code Review](../modules/code-review/MODULE.md) 双独立审查 + review–fix 循环；争议高或怕漏边界时叠加 [PA Interrogate](../modules/pa-interrogate/MODULE.md)。
 5. **整理交付**：按 [sequence-verifiable-units.md](../principles/sequence-verifiable-units.md) 让复现测试与修复结构清晰，审查前过一遍 [comment-hygiene.md](../references/comment-hygiene.md)；需要交付 PR 时走 [PR delivery](pr-delivery.md)。
 
-**交付**：坏在哪里、根因机制、具体修复、原样复现从失败到通过的验证输出、审查档位与未验证面。
+**交付**：坏在哪里、根因机制、具体修复、原样复现从失败到通过的验证输出（UI 缺陷附前后截图）、审查档位与未验证面。
