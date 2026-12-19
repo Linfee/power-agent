@@ -6,7 +6,7 @@ freshness:
   rules:
     - type: Decision
       strategy: historical
-timestamp: 2026-12-17
+timestamp: 2026-12-19
 ---
 
 # Power-Agent Knowledge Bundle

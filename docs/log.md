@@ -2,6 +2,10 @@
 
 > 归档正文已从仓库移除；以下记录中的归档名称仅用于追溯历史，不再链接到文件。
 
+## 2026-12-19
+
+- **补齐 `pa` 视觉改动首轮截图交付纪律（版本升至 `0.5.1`）**：在 `skills/pa/SKILL.md`、`worker.md`、`principles/prove-it-works.md` 及 `feature` / `bug-fix` / `prototype` Playbook 中明确区分中间调试废图、仓库外交付截图（优先宿主会话 scratch / artifact 目录并在首轮直接展示，不用像素数值或文字替代）与入库视觉基线；同步 `package.json` 与 5 个宿主插件 manifest 版本至 `0.5.1`。
+
 ## 2026-12-17
 
 - **V2 基线重构（ADR-0015，版本升至 `0.5.0`）**：以 `pstack`（`cursor/plugins/pstack` v0.15.51，`21fd23b108e61ccfbc99f48a07a3168dbec8e052`，MIT）为主干骨架并全面去 Cursor 化，新增主工程模式 `skills/pa/`（含 `worker.md` 子代理启动契约、**24 条精简一对一 `principles/*.md`**、**21 条完整宿主无关 `playbooks/*.md`**（含分立的 `autopilot-full.md` / `autopilot-stack.md`，且 `multi-phase-plan.md` 吸收原 `to-spec` 的边界与 Non-goals 红线）、性能测量核验单与注释整洁检查），并与 Power-Agent 的核心—外围分层、Tier 0/1/2 风险分级实现正交融合。

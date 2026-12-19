@@ -1,6 +1,6 @@
 {
   "name": "power-agent",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Host-agnostic engineering mode, playbooks, principles, and model-scoped GPT execution guard.",
   "author": { "name": "linfee" },
   "repository": "https://github.com/linfee/power-agent",

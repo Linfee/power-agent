@@ -2,7 +2,7 @@
   "name": "power-agent",
   "displayName": "Power Agent",
   "description": "Host-agnostic engineering mode, playbooks, progressive principles, risk-tiered verification, and model-scoped GPT execution guard.",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "author": {
     "name": "linfee"
   },
